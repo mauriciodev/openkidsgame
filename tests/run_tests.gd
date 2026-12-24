@@ -14,6 +14,9 @@ func _ready() -> void:
 	_test_memory_layout()
 	await _test_memory_playthrough()
 	await _test_balloons_playthrough()
+	_test_party_rules()
+	await _test_party_playthrough([3])
+	await _test_party_playthrough([2, 4])
 	print("%d checks, %d failed" % [_checks, _failures])
 	get_tree().quit(1 if _failures else 0)
 
@@ -74,6 +77,71 @@ func _open_frame(id: StringName) -> Control:
 	var frame: Control = load("res://core/game_frame.tscn").instantiate()
 	add_child(frame)
 	return frame
+
+
+func _test_party_rules() -> void:
+	var spaces := PartyBoard.spaces()
+	_check(spaces.size() == PartyRules.FINISH + 1, "the path has 33 spaces after the start")
+	_check(spaces[18] == Vector2i(4, 0) and spaces[30] == Vector2i(5, 3), "path matches the paper")
+	var rules := PartyRules.new(3)
+	rules.places = [32, 0, 0]
+	_check(rules.step() == PartyRules.FINISH, "reaches the party")
+	_check(rules.step() == PartyRules.FINISH, "never goes past the party")
+	_check(rules.arrived == [0] and not rules.is_over(), "one arrival, game goes on")
+	rules.next_turn()
+	rules.next_turn()
+	rules.next_turn()
+	_check(rules.current == 1, "players at the party are skipped")
+	for player: int in [1, 2]:
+		rules.current = player
+		while rules.step() < PartyRules.FINISH:
+			pass
+	_check(rules.is_over() and rules.arrived == [0, 1, 2], "over when everyone arrives")
+
+
+## Players with these animals press everything offered until all are at the party.
+func _test_party_playthrough(picks: Array[int]) -> void:
+	Engine.time_scale = 20.0
+	var frame := _open_frame(&"party_path")
+	var game: Control = frame.get_node("%GameHolder").get_child(0)
+	var choose: Control = game.get_node("%ChoosePlayers")
+	var visit: Control = game.get_node("%VisitPanel")
+	var party: Control = game.get_node("%PartyPanel")
+	var start: Button = choose.get_node("%StartButton")
+	var animals := choose.get_node("%Animals").get_children()
+	await get_tree().process_frame
+	_check(start.disabled, "can't start without players")
+	var expected: Array[Texture2D] = []
+	for pick in picks:
+		animals[pick].pressed.emit()
+		expected.append(Animals.ALL[pick])
+	_check(not start.disabled, "%d players can start" % picks.size())
+	start.pressed.emit()
+	_check(game._animals == expected, "players go in picking order")
+
+	var visits := 0
+	var die: Button = game.get_node("%Die")
+	var proceed: Button = game.get_node("%ContinueButton")
+	var deadline := Time.get_ticks_msec() + 25000
+	while Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
+		if party.visible:
+			if not proceed.visible:
+				break
+			proceed.pressed.emit()
+		elif visit.visible:
+			visits += 1
+			visit.get_node("%Places").get_child(visits % 6).pressed.emit()
+			visit.get_node("%DoneButton").pressed.emit()
+		elif not die.disabled:
+			die.pressed.emit()
+	_check(party.visible and game._rules.is_over(), "all players reach the party")
+	_check(visits == picks.size() * PartyRules.HEARTS.size(), "each player visits on every heart")
+	game.get_node("%Replay").pressed.emit()
+	_check(choose.visible and not party.visible, "party replay chooses players again")
+	Engine.time_scale = 1.0
+	Navigator.current_game = null
+	frame.queue_free()
 
 
 ## Wins the game by popping balloons with touches.

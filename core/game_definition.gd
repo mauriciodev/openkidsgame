@@ -2,7 +2,7 @@ class_name GameDefinition
 extends Resource
 ## Everything the hub needs to know about a game.
 
-enum Category { PUZZLE, ACTION, CREATIVE, LEARNING }
+enum Category { PUZZLE, ACTION, CREATIVE, LEARNING, BOARD }
 
 ## Stable identifier, also meant as the key for saved progress. Never change it.
 @export var id: StringName

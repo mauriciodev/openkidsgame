@@ -133,6 +133,18 @@ async def play(url):
         await browser.screenshot("7_balloons_popping")
         await browser.resize(LANDSCAPE)
         await browser.screenshot("8_balloons_landscape")
+        await browser.resize(PORTRAIT)
+        await browser.click(63, 63)  # the exit button
+        await asyncio.sleep(1)
+        await browser.click(140, 490)  # the third game card
+        await asyncio.sleep(1)
+        for x in (120, 270):  # two players
+            await browser.click(x, 445)
+        await browser.click(270, 730)  # start
+        await asyncio.sleep(1)
+        await browser.click(345, 863)  # the die
+        await asyncio.sleep(1.5)
+        await browser.screenshot("9_party_path")
         listener.cancel()
         return browser.errors
 

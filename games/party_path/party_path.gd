@@ -1,0 +1,126 @@
+extends Control
+## Party path: a board game for one player, or up to 4 sharing one device.
+
+const HUD_SIZE := 210.0
+const CAMERA_SECONDS := 0.3
+
+var _rules: PartyRules
+var _animals: Array[Texture2D] = []
+## The part of the game area used by the board.
+var _view := Vector2.ZERO
+var _camera: Tween
+
+@onready var _board: PartyBoard = %Board
+@onready var _hud: BoxContainer = %Hud
+@onready var _portrait: TextureRect = %Portrait
+@onready var _die: PartyDie = %Die
+@onready var _choose: Control = %ChoosePlayers
+@onready var _visit: Control = %VisitPanel
+@onready var _party: Control = %PartyPanel
+@onready var _continue: Button = %ContinueButton
+
+
+func _ready() -> void:
+	_choose.chosen.connect(_on_players_chosen)
+	_die.pressed.connect(_take_turn)
+	_continue.pressed.connect(_on_continue)
+	%Replay.pressed.connect(_start)
+	resized.connect(_layout)
+	_start()
+
+
+func _start() -> void:
+	_party.hide()
+	_visit.hide()
+	_show_board(false)
+	_choose.open()
+
+
+## The board is hidden behind panels, since it's wider than they are.
+func _show_board(shown: bool) -> void:
+	_board.visible = shown
+	_hud.visible = shown
+
+
+func _on_players_chosen(animals: Array[Texture2D]) -> void:
+	_animals = animals
+	_rules = PartyRules.new(animals.size())
+	_board.set_pawns(animals)
+	_show_board(true)
+	_layout()
+	_begin_turn()
+
+
+func _begin_turn() -> void:
+	_portrait.texture = _animals[_rules.current]
+	_board.bring_forward(_rules.current)
+	_follow(true)
+	_die.invite()
+
+
+func _take_turn() -> void:
+	var value := randi_range(1, 6)
+	await _die.roll(value)
+	for count in value:
+		var space := _rules.step()
+		_follow(true)
+		await _board.hop(_rules.current, space)
+		if space == PartyRules.FINISH:
+			_celebrate()
+			return
+		if PartyRules.HEARTS.has(space):
+			_show_board(false)
+			_visit.open()
+			await _visit.finished
+			_show_board(true)
+	_rules.next_turn()
+	_begin_turn()
+
+
+func _celebrate() -> void:
+	%Winner.texture = _animals[_rules.current]
+	%Confetti.position = Vector2(size.x / 2.0, 0.0)
+	%Confetti.restart()
+	# The others may keep playing until everyone is at the party.
+	_continue.visible = not _rules.is_over()
+	_show_board(false)
+	_party.show()
+
+
+func _on_continue() -> void:
+	_party.hide()
+	_show_board(true)
+	_rules.next_turn()
+	_begin_turn()
+
+
+## Shows the whole board when it's wide enough. Otherwise shows about half, like
+## one sheet of the paper game, and follows the player.
+func _layout() -> void:
+	var portrait := size.y > size.x
+	_view = size - (Vector2(0, HUD_SIZE) if portrait else Vector2(HUD_SIZE, 0))
+	var columns := float(PartyBoard.SHEET_COLUMNS) if portrait else PartyBoard.EXTENT.x
+	var cell := minf(_view.x / columns, _view.y / PartyBoard.EXTENT.y)
+	_board.scale = Vector2.ONE * cell / PartyBoard.CELL
+	_board.position.y = (_view.y - cell * PartyBoard.EXTENT.y) / 2.0
+	_hud.vertical = not portrait
+	_hud.position = Vector2(0, _view.y) if portrait else Vector2(_view.x, 0)
+	_hud.size = Vector2(size.x, HUD_SIZE) if portrait else Vector2(HUD_SIZE, size.y)
+	if _rules:
+		_follow(false)
+
+
+func _follow(animated: bool) -> void:
+	if _camera:
+		_camera.kill()
+	var width := PartyBoard.EXTENT.x * PartyBoard.CELL * _board.scale.x
+	var x := (_view.x - width) / 2.0
+	if width > _view.x:
+		var space := _rules.places[_rules.current]
+		x = _view.x / 2.0 - PartyBoard.center_of(space).x * _board.scale.x
+		x = clampf(x, _view.x - width, 0.0)
+	if animated:
+		_camera = create_tween()
+		_camera.tween_property(_board, "position:x", x, CAMERA_SECONDS)
+	else:
+		_board.position.x = x

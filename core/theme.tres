@@ -16,6 +16,17 @@ shadow_offset = Vector2(0, 6)
 
 [sub_resource type="StyleBoxEmpty" id="focus"]
 
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(1, 0.98, 0.93, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+content_margin_left = 20.0
+content_margin_top = 12.0
+content_margin_right = 20.0
+content_margin_bottom = 12.0
+
 [resource]
 default_font_size = 40
 Button/colors/font_color = Color(0.24, 0.227, 0.361, 1)
@@ -27,3 +38,4 @@ Button/styles/hover = SubResource("normal")
 Button/styles/normal = SubResource("normal")
 Button/styles/pressed = SubResource("normal")
 Label/colors/font_color = Color(0.24, 0.227, 0.361, 1)
+PanelContainer/styles/panel = SubResource("panel")

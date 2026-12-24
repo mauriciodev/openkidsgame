@@ -6,4 +6,5 @@ static func all() -> Array[GameDefinition]:
 	return [
 		preload("res://games/memory/memory_definition.tres"),
 		preload("res://games/balloons/balloons_definition.tres"),
+		preload("res://games/party_path/party_path_definition.tres"),
 	]

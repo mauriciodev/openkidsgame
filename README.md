@@ -3,8 +3,8 @@
 A mobile app that brings many small kids' games together in one place, like a
 games website, but built for phones and tablets.
 
-**Status:** early. The home screen and two games work: memory match and
-pop the balloons.
+**Status:** early. The home screen and three games work: memory match, pop
+the balloons, and Party Path, a storytelling board game for 1 to 4 people.
 
 ## Goals
 

@@ -17,6 +17,7 @@
 ## 3. Prove it expands
 
 - [x] A second, more animated game, added without changing the hub: balloons
+- [x] A board game for the family to share: Party Path
 - [ ] Categories
 - [ ] Saved progress
 

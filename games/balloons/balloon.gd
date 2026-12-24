@@ -43,6 +43,7 @@ func is_touched(point: Vector2) -> bool:
 ## Bursts, lets the animal jump out and fall, then removes itself.
 func pop() -> void:
 	_shell.hide()
+	Sound.pop()
 	var bits := CPUParticles2D.new()
 	bits.one_shot = true
 	bits.explosiveness = 1.0

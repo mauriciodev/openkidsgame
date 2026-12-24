@@ -42,6 +42,7 @@ const SCENERY_SIZE := 180.0
 static var _spaces: Array[Vector2i] = []
 
 var _pawns: Array[Sprite2D] = []
+var _places: Dictionary[int, Dictionary] = {}
 
 
 ## The grid position of every space, in order.
@@ -62,6 +63,12 @@ static func _to_board(cell: Vector2) -> Vector2:
 	if cell.x >= SHEET_COLUMNS:
 		cell.x += SHEET_GAP
 	return cell * CELL
+
+
+## Shows a place on each heart space.
+func set_places(places: Dictionary[int, Dictionary]) -> void:
+	_places = places
+	queue_redraw()
 
 
 func set_pawns(animals: Array[Texture2D]) -> void:
@@ -128,7 +135,12 @@ func _draw_space(space: int, center: Vector2) -> void:
 	style.set_border_width_all(7 if is_heart or is_end else 4)
 	style.border_color = HEART_BORDER if is_heart else INK
 	draw_style_box(style, Rect2(center - Vector2(44, 44), Vector2(88, 88)))
-	if is_heart or is_end:
+	if _places.has(space):
+		draw_texture_rect(
+			_places[space].art, Rect2(center - Vector2(33, 30), Vector2(66, 66)), false
+		)
+		draw_texture_rect(HEART, Rect2(center + Vector2(14, -52), Vector2(38, 38)), false)
+	elif is_heart or is_end:
 		var art: Texture2D = HEART if is_heart else STAR
 		draw_texture_rect(art, Rect2(center - Vector2(29, 29), Vector2(58, 58)), false)
 	else:

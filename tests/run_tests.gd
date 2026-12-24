@@ -12,6 +12,7 @@ func _ready() -> void:
 	_test_home_columns()
 	_test_memory_rules()
 	_test_memory_layout()
+	await _test_sound()
 	await _test_memory_playthrough()
 	await _test_balloons_playthrough()
 	_test_party_rules()
@@ -69,6 +70,48 @@ func _test_memory_layout() -> void:
 	_check(MemoryGame.best_columns(12, Vector2(1500, 520)) == 6, "landscape is 6 wide")
 
 
+func _test_sound() -> void:
+	# Keep the player's own setting out of the tests.
+	var real_path: String = Sound.settings_path
+	var was_muted: bool = Sound.muted
+	Sound.settings_path = "user://test_settings.cfg"
+	Sound.muted = false
+	for stream: AudioStreamWAV in [
+		Sound._bell, Sound._pop, Sound._tap, Sound._flip, Sound._knock, Sound._boing,
+	]:
+		var peak := 0
+		for index in stream.data.size() / 2:
+			peak = maxi(peak, absi(stream.data.decode_s16(index * 2)))
+		_check(peak > 3000 and peak < 32000, "sound is audible and not distorted: %d" % peak)
+
+	var beats := 0.0
+	for note: Vector2 in Sound.BIRTHDAY:
+		beats += note.y
+	_check(Sound.BIRTHDAY.size() == 25 and beats == 24.0, "birthday tune is 25 notes in 8 bars")
+
+	var button: Button = load("res://core/mute_button.tscn").instantiate()
+	add_child(button)
+	var started: int = Sound._next_voice
+	button.pressed.emit()
+	_check(Sound.muted, "the mute button mutes")
+	started = Sound._next_voice
+	Sound.pop()
+	Sound.birthday()
+	await get_tree().create_timer(0.1).timeout
+	_check(Sound._next_voice == started, "nothing plays while muted")
+	var saved := ConfigFile.new()
+	saved.load(Sound.settings_path)
+	_check(saved.get_value("sound", "muted", false), "mute is remembered")
+	button.pressed.emit()
+	started = Sound._next_voice
+	Sound.pop()
+	_check(not Sound.muted and Sound._next_voice != started, "sound comes back")
+	button.queue_free()
+	DirAccess.remove_absolute(Sound.settings_path)
+	Sound.settings_path = real_path
+	Sound.muted = was_muted
+
+
 ## Opens a game inside the real game frame.
 func _open_frame(id: StringName) -> Control:
 	for definition in GameRegistry.all():
@@ -83,6 +126,18 @@ func _test_party_rules() -> void:
 	var spaces := PartyBoard.spaces()
 	_check(spaces.size() == PartyRules.FINISH + 1, "the path has 33 spaces after the start")
 	_check(spaces[18] == Vector2i(4, 0) and spaces[30] == Vector2i(5, 3), "path matches the paper")
+	var orders := {}
+	for game in 20:
+		var names: Array = PartyPlaces.deal().values().map(
+			func(place: Dictionary) -> String: return place.name_key
+		)
+		orders[names] = true
+		var unique := {}
+		for place_name: String in names:
+			unique[place_name] = true
+		if unique.size() != PartyRules.HEARTS.size():
+			_check(false, "every heart has a different place")
+	_check(orders.size() > 1, "places are shuffled for each game")
 	var rules := PartyRules.new(3)
 	rules.places = [32, 0, 0]
 	_check(rules.step() == PartyRules.FINISH, "reaches the party")
@@ -120,6 +175,7 @@ func _test_party_playthrough(picks: Array[int]) -> void:
 	_check(game._animals == expected, "players go in picking order")
 
 	var visits := 0
+	var wrong_places := 0
 	var die: Button = game.get_node("%Die")
 	var proceed: Button = game.get_node("%ContinueButton")
 	var deadline := Time.get_ticks_msec() + 25000
@@ -131,12 +187,15 @@ func _test_party_playthrough(picks: Array[int]) -> void:
 			proceed.pressed.emit()
 		elif visit.visible:
 			visits += 1
-			visit.get_node("%Places").get_child(visits % 6).pressed.emit()
+			var here: int = game._rules.places[game._rules.current]
+			if visit.get_node("%PlaceName").text != game._places[here].name_key:
+				wrong_places += 1
 			visit.get_node("%DoneButton").pressed.emit()
 		elif not die.disabled:
 			die.pressed.emit()
 	_check(party.visible and game._rules.is_over(), "all players reach the party")
 	_check(visits == picks.size() * PartyRules.HEARTS.size(), "each player visits on every heart")
+	_check(wrong_places == 0, "each visit shows the place on that heart")
 	game.get_node("%Replay").pressed.emit()
 	_check(choose.visible and not party.visible, "party replay chooses players again")
 	Engine.time_scale = 1.0

@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://core/game_frame.gd" id="1"]
 [ext_resource type="Script" path="res://core/safe_area.gd" id="2"]
 [ext_resource type="Texture2D" path="res://core/art/home.svg" id="3"]
+[ext_resource type="Script" path="res://core/fit_label.gd" id="4"]
+[ext_resource type="PackedScene" path="res://core/mute_button.tscn" id="5"]
 
 [node name="GameFrame" type="Control"]
 layout_mode = 3
@@ -38,7 +40,11 @@ expand_icon = true
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 56
+script = ExtResource("4")
+max_font_size = 56
+
+[node name="MuteButton" parent="SafeArea/Column/Bar" instance=ExtResource("5")]
+layout_mode = 2
 
 [node name="GameHolder" type="Control" parent="SafeArea/Column"]
 unique_name_in_owner = true

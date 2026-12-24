@@ -82,22 +82,26 @@ func _on_card_pressed(index: int) -> void:
 	if result == MemoryBoard.Result.IGNORED:
 		return
 	_cards[index].flip(true)
+	Sound.flip()
 	match result:
 		MemoryBoard.Result.MISS:
 			_busy = true
 			await get_tree().create_timer(MISS_SECONDS).timeout
 			_cards[index].flip(false)
 			_cards[other].flip(false)
+			Sound.try_again()
 			_busy = false
 		MemoryBoard.Result.MATCH:
 			_cards[index].bounce(FLIP_SECONDS)
 			_cards[other].bounce(FLIP_SECONDS)
+			create_tween().tween_callback(Sound.sparkle).set_delay(FLIP_SECONDS)
 			if _board.is_complete():
 				_celebrate()
 
 
 func _celebrate() -> void:
 	await get_tree().create_timer(1.0).timeout
+	Sound.win()
 	for index in _cards.size():
 		_cards[index].bounce(index * 0.05)
 	await get_tree().create_timer(1.0).timeout

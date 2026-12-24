@@ -14,6 +14,7 @@ func _init(face: Texture2D) -> void:
 	_face = face
 	expand_icon = true
 	icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_to_group(Sound.OWN_SOUND)
 
 
 func _ready() -> void:

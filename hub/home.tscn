@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://hub/home.gd" id="1"]
 [ext_resource type="Script" path="res://core/safe_area.gd" id="2"]
+[ext_resource type="Script" path="res://core/fit_label.gd" id="3"]
+[ext_resource type="PackedScene" path="res://core/mute_button.tscn" id="4"]
 
 [node name="Home" type="Control"]
 layout_mode = 3
@@ -21,11 +23,20 @@ script = ExtResource("2")
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Title" type="Label" parent="SafeArea/Column"]
+[node name="Bar" type="HBoxContainer" parent="SafeArea/Column"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 72
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="SafeArea/Column/Bar"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "APP_TITLE"
 horizontal_alignment = 1
+script = ExtResource("3")
+max_font_size = 72
+
+[node name="MuteButton" parent="SafeArea/Column/Bar" instance=ExtResource("4")]
+layout_mode = 2
 
 [node name="Scroll" type="ScrollContainer" parent="SafeArea/Column"]
 unique_name_in_owner = true

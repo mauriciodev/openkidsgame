@@ -14,6 +14,7 @@ func open_game(game: GameDefinition) -> void:
 
 func go_home() -> void:
 	current_game = null
+	Sound.stop_tune()
 	get_tree().change_scene_to_file(HOME_SCENE)
 
 

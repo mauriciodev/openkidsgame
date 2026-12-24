@@ -6,6 +6,8 @@ const CAMERA_SECONDS := 0.3
 
 var _rules: PartyRules
 var _animals: Array[Texture2D] = []
+## The place on each heart space, dealt when the game begins.
+var _places: Dictionary[int, Dictionary] = {}
 ## The part of the game area used by the board.
 var _view := Vector2.ZERO
 var _camera: Tween
@@ -30,6 +32,7 @@ func _ready() -> void:
 
 
 func _start() -> void:
+	Sound.stop_tune()
 	_party.hide()
 	_visit.hide()
 	_show_board(false)
@@ -45,6 +48,8 @@ func _show_board(shown: bool) -> void:
 func _on_players_chosen(animals: Array[Texture2D]) -> void:
 	_animals = animals
 	_rules = PartyRules.new(animals.size())
+	_places = PartyPlaces.deal()
+	_board.set_places(_places)
 	_board.set_pawns(animals)
 	_show_board(true)
 	_layout()
@@ -64,13 +69,15 @@ func _take_turn() -> void:
 	for count in value:
 		var space := _rules.step()
 		_follow(true)
+		Sound.hop()
 		await _board.hop(_rules.current, space)
 		if space == PartyRules.FINISH:
 			_celebrate()
 			return
 		if PartyRules.HEARTS.has(space):
 			_show_board(false)
-			_visit.open()
+			Sound.sparkle()
+			_visit.open(_places[space])
 			await _visit.finished
 			_show_board(true)
 	_rules.next_turn()
@@ -85,9 +92,11 @@ func _celebrate() -> void:
 	_continue.visible = not _rules.is_over()
 	_show_board(false)
 	_party.show()
+	Sound.birthday()
 
 
 func _on_continue() -> void:
+	Sound.stop_tune()
 	_party.hide()
 	_show_board(true)
 	_rules.next_turn()

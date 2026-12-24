@@ -94,30 +94,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 script = ExtResource("5")
 
-[node name="Choices" type="VBoxContainer" parent="VisitPanel"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 24
-alignment = 1
-
-[node name="Question" type="Label" parent="VisitPanel/Choices"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 44
-text = "VISIT_CHOOSE"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Places" type="GridContainer" parent="VisitPanel/Choices"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
-columns = 3
-
 [node name="Story" type="BoxContainer" parent="VisitPanel"]
 unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_constants/separation = 24
 alignment = 1

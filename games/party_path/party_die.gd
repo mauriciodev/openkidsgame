@@ -28,6 +28,10 @@ var _face := 6
 var _invitation: Tween
 
 
+func _init() -> void:
+	add_to_group(Sound.OWN_SOUND)
+
+
 ## Lets the player roll, wobbling to show that it's waiting.
 func invite() -> void:
 	disabled = false
@@ -47,6 +51,7 @@ func roll(value: int) -> void:
 	var tween := create_tween()
 	for tumble in TUMBLES:
 		tween.tween_callback(_show_face.bind(randi_range(1, 6)))
+		tween.tween_callback(Sound.knock)
 		tween.tween_property(self, "rotation", TAU * (tumble + 1) / TUMBLES, TUMBLE_SECONDS)
 	tween.tween_callback(_show_face.bind(value))
 	tween.tween_property(self, "scale", Vector2.ONE * 1.15, 0.1)

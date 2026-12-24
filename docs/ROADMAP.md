@@ -12,7 +12,8 @@
 
 - [x] SVG animals for the memory game
 - [ ] A child-friendly font
-- [ ] Sounds and a mute button
+- [x] Sounds and a mute button
+- [ ] Spoken instructions
 
 ## 3. Prove it expands
 

@@ -109,6 +109,7 @@ func _tap(point: Vector2) -> void:
 
 func _fill_star() -> void:
 	var star: Control = _stars.get_child(_popped)
+	Sound.scale_note(_popped)
 	_popped += 1
 	star.modulate = Color.WHITE
 	star.pivot_offset = star.size / 2.0
@@ -128,5 +129,6 @@ func _celebrate() -> void:
 	for balloon in _balloons:
 		tween.tween_callback(balloon.pop).set_delay(0.12)
 	_balloons.clear()
-	tween.tween_interval(1.0)
+	tween.tween_callback(Sound.win).set_delay(0.3)
+	tween.tween_interval(0.7)
 	tween.tween_callback(_replay.show)

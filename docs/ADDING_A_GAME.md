@@ -5,6 +5,8 @@ Use `games/memory/` as the example.
 1. Create `games/<id>/` with a scene whose root is a `Control`.
 2. Put its images and sounds in the same folder. Shared pieces live in `core/`:
    the animals (`Animals.ALL`) and the replay button (`replay_button.tscn`).
+   Play sounds with `Sound`, such as `Sound.pop()` or `Sound.win()`. Buttons
+   already make a tap sound, and the frame has the mute button.
 3. Add its title to `i18n/strings.csv`.
 4. Create `games/<id>/<id>_definition.tres`, a `GameDefinition` resource.
 5. Add that file to the list in `core/game_registry.gd`.

@@ -273,6 +273,12 @@ func _test_find_animal_playthrough() -> void:
 				_touch_meadow(game, critter.head())
 				break
 		_check(game._round == turn, "the wrong animal changes nothing")
+		_check(target._motion == null, "round %d gives no hint by itself" % turn)
+		game.get_node("%Hint").pressed.emit()
+		await get_tree().create_timer(0.1).timeout
+		_check(target.offset_y < 0.0, "the hint button makes it hop in round %d" % turn)
+		await get_tree().create_timer(0.7).timeout
+		_check(is_zero_approx(target.offset_y), "it lands again in round %d" % turn)
 		_touch_meadow(game, target.head())
 		_check(game._round == turn + 1, "round %d is won by touching it" % turn)
 		_touch_meadow(game, target.head())
@@ -283,7 +289,6 @@ func _test_find_animal_playthrough() -> void:
 	_check(replay.visible, "find the animal replay button appears")
 	replay.pressed.emit()
 	_check(game._round == 0 and not replay.visible, "find the animal starts again")
-	game._give_hint()
 	Navigator.current_game = null
 	frame.queue_free()
 

@@ -1,11 +1,10 @@
 extends Control
 ## Find the animal: the card shows who to look for in the crowd. Only one animal
 ## looks exactly like that; the others share its hat or its kind, or neither.
+## The game is about looking patiently, so hints come only from the hint button.
 
 ## How big the animals are in each round. Smaller ones make a bigger crowd.
 const SIZES: Array[float] = [190.0, 150.0, 122.0]
-const HINT_SECONDS := 20.0
-const HINT_REPEAT_SECONDS := 4.0
 const CARD_SIDE := 118.0
 
 var _round := 0
@@ -20,7 +19,6 @@ var _crowd: Array[Critter] = []
 @onready var _stars: HBoxContainer = %Stars
 @onready var _replay: Button = %Replay
 @onready var _confetti: CPUParticles2D = %Confetti
-@onready var _hint: Timer = %Hint
 
 
 func _ready() -> void:
@@ -29,7 +27,7 @@ func _ready() -> void:
 	resized.connect(_layout)
 	_layout()
 	_replay.pressed.connect(_start)
-	_hint.timeout.connect(_give_hint)
+	%Hint.pressed.connect(_give_hint)
 	_start.call_deferred()
 
 
@@ -85,7 +83,6 @@ func _gather(look: Vector2i) -> void:
 	_card.add_child(Critter.new(look, CARD_SIDE))
 	_place_picture()
 	_looking = true
-	_hint.start(HINT_SECONDS)
 
 
 ## Places for a crowd, from back to front, in rows close enough to overlap while
@@ -155,9 +152,14 @@ func _tap(point: Vector2) -> void:
 			return
 
 
+## The animal to find hops once.
+func _give_hint() -> void:
+	if _looking:
+		_target.hop()
+
+
 func _find() -> void:
 	_looking = false
-	_hint.stop()
 	_round += 1
 	_show_stars()
 	for critter in _crowd:
@@ -179,9 +181,3 @@ func _celebrate() -> void:
 	_confetti.position = Vector2(size.x / 2.0, 0.0)
 	_confetti.restart()
 	_replay.show()
-
-
-## After a while, the animal hops now and then to give itself away.
-func _give_hint() -> void:
-	_target.hop()
-	_hint.start(HINT_REPEAT_SECONDS)

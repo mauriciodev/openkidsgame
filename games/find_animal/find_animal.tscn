@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://core/art/star.svg" id="2"]
 [ext_resource type="PackedScene" path="res://core/replay_button.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://core/confetti.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://games/find_animal/art/hint.svg" id="5"]
 
 [sub_resource type="StyleBoxFlat" id="grass"]
 bg_color = Color(0.72, 0.9, 0.6, 1)
@@ -70,6 +71,16 @@ texture = ExtResource("2")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Hint" type="Button" parent="Column/Bar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+icon = ExtResource("5")
+icon_alignment = 1
+expand_icon = true
+
 [node name="Meadow" type="Panel" parent="Column"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -84,7 +95,3 @@ layout_mode = 1
 
 [node name="Confetti" parent="." instance=ExtResource("4")]
 unique_name_in_owner = true
-
-[node name="Hint" type="Timer" parent="."]
-unique_name_in_owner = true
-one_shot = true

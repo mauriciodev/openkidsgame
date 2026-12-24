@@ -34,7 +34,10 @@ If titles show up as keys like `APP_TITLE`, or cards are missing, run the import
 
 ## Git
 
-- Work on `main`. Never switch to `gh-pages` or edit it by hand.
+- Work on `main`. Run `git branch --show-current` before editing: the user may
+  have left the folder on `gh-pages` after publishing. If so, and there are no
+  changes there, switch back to `main`.
+- Never switch to `gh-pages` or edit it by hand.
 - Check `git status` before committing, and leave out files you don't recognize.
 - One commit per finished change, with a short message such as "Add balloon
   popping game".

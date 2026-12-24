@@ -49,6 +49,12 @@ You stay on your current branch throughout. After the first push, open the
 repository's **Settings > Pages**, choose **Deploy from a branch**, and select
 `gh-pages` and `/ (root)`.
 
+### Which version is running?
+
+The bottom of the home screen shows the date and id of the commit the build was
+made from. A `+` means it included uncommitted changes, and `dev` means the game
+is running straight from the source.
+
 Python is only for development tools. Add packages with `uv add`, not `pip`.
 
 ## Documentation

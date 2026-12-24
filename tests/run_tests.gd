@@ -205,6 +205,14 @@ func _test_piano() -> void:
 	stray.position = keys.global_position + keys.key_rect(0).get_center()
 	get_viewport().push_input(stray, true)
 	_check(keys._held.is_empty(), "a mouse that didn't click holds no key")
+	heard.clear()
+	for letter: Key in [KEY_A, KEY_S, KEY_D, KEY_F, KEY_G, KEY_H, KEY_J, KEY_K, KEY_W, KEY_Q]:
+		_press_letter(letter, true)
+		_press_letter(letter, true, true)
+		_press_letter(letter, false)
+	var scale: Array[int] = [0, 2, 4, 5, 7, 9, 11, 12, 1]
+	_check(heard == scale, "a row of letters plays the scale")
+	_check(keys._held.is_empty(), "letters let go of their keys")
 
 	for index in PianoSongs.ALL.size():
 		var button: Button = game.get_node("%Songs").get_child(index)
@@ -224,6 +232,14 @@ func _test_piano() -> void:
 	_check(game._song == game.NO_SONG, "tapping a song again stops it")
 	Navigator.current_game = null
 	frame.queue_free()
+
+
+func _press_letter(letter: Key, pressed: bool, echo := false) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = letter
+	event.pressed = pressed
+	event.echo = echo
+	get_viewport().push_input(event, true)
 
 
 ## Touches a key near its bottom, where no black key covers it.

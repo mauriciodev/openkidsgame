@@ -192,6 +192,12 @@ async def play(url):
         await asyncio.sleep(0.6)
         await browser.screenshot("piano_1_portrait")
         await browser.resize(LANDSCAPE)
+        for letter in "ST":  # hold a white and a black key on the keyboard
+            await browser.send(
+                "Input.dispatchKeyEvent", type="keyDown", code=f"Key{letter}",
+                key=letter.lower(), windowsVirtualKeyCode=ord(letter),
+            )
+        await asyncio.sleep(0.3)
         await browser.screenshot("piano_2_landscape")
         listener.cancel()
         return browser.errors

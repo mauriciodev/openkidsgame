@@ -50,6 +50,10 @@ You stay on your current branch throughout. After the first push, open the
 repository's **Settings > Pages**, choose **Deploy from a branch**, and select
 `gh-pages` and `/ (root)`.
 
+### Playing the piano from a keyboard
+
+`A S D F G H J K` are the white keys, and `W E T Y U` the black ones above them.
+
 ### Links to each game
 
 On the web, add `#` and the game's id to the address to open it directly:

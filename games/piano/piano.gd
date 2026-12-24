@@ -6,25 +6,14 @@ const NO_SONG := -1
 
 var _song := NO_SONG
 var _step := 0
-var _animals: Array[TextureRect] = []
-var _bounces: Dictionary[TextureRect, Tween] = {}
 
 @onready var _keys: PianoKeys = %Keys
 @onready var _songs: HBoxContainer = %Songs
-@onready var _stage: HBoxContainer = %Stage
 @onready var _progress: ProgressBar = %Progress
 @onready var _confetti: CPUParticles2D = %Confetti
 
 
 func _ready() -> void:
-	for texture in Animals.ALL:
-		var animal := TextureRect.new()
-		animal.texture = texture
-		animal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		animal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		animal.size_flags_horizontal = SIZE_EXPAND_FILL
-		_stage.add_child(animal)
-		_animals.append(animal)
 	for index in _songs.get_child_count():
 		_songs.get_child(index).pressed.connect(_choose_song.bind(index))
 	_keys.played.connect(_on_key_played)
@@ -59,25 +48,12 @@ func _show_step() -> void:
 
 func _on_key_played(semitone: int) -> void:
 	Sound.piano(semitone)
-	@warning_ignore("integer_division")
-	_bounce(_animals[semitone * _animals.size() / 13])
 	if _song == NO_SONG or semitone != _keys.hint:
 		return
 	_step += 1
 	_show_step()
 	if _step == PianoSongs.ALL[_song].size():
 		_celebrate()
-
-
-func _bounce(animal: TextureRect) -> void:
-	if _bounces.has(animal):
-		_bounces[animal].kill()
-	animal.pivot_offset = Vector2(animal.size.x / 2.0, animal.size.y)
-	animal.scale = Vector2(0.88, 1.18)
-	var tween := create_tween()
-	tween.tween_property(animal, "scale", Vector2.ONE, 0.5) \
-		.set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
-	_bounces[animal] = tween
 
 
 func _celebrate() -> void:
@@ -91,6 +67,4 @@ func _celebrate() -> void:
 		Sound.win()
 		_confetti.position = Vector2(size.x / 2.0, 0.0)
 		_confetti.restart()
-		for animal in _animals:
-			_bounce(animal)
 		_set_song(NO_SONG))

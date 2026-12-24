@@ -3,7 +3,8 @@
 Use `games/memory/` as the example.
 
 1. Create `games/<id>/` with a scene whose root is a `Control`.
-2. Put its images and sounds in the same folder.
+2. Put its images and sounds in the same folder. Shared pieces live in `core/`:
+   the animals (`Animals.ALL`) and the replay button (`replay_button.tscn`).
 3. Add its title to `i18n/strings.csv`.
 4. Create `games/<id>/<id>_definition.tres`, a `GameDefinition` resource.
 5. Add that file to the list in `core/game_registry.gd`.

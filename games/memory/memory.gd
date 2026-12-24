@@ -1,14 +1,6 @@
 extends Control
 ## Memory match: find the two cards with the same picture.
 
-const FACES: Array[Texture2D] = [
-	preload("res://games/memory/art/cat.svg"),
-	preload("res://games/memory/art/dog.svg"),
-	preload("res://games/memory/art/rabbit.svg"),
-	preload("res://games/memory/art/frog.svg"),
-	preload("res://games/memory/art/elephant.svg"),
-	preload("res://games/memory/art/penguin.svg"),
-]
 const GAP := 16.0
 const MISS_SECONDS := 0.9
 const FLIP_SECONDS := 0.25
@@ -55,9 +47,9 @@ func _start() -> void:
 	_cards.clear()
 	_replay.hide()
 	_busy = false
-	_board = MemoryBoard.new(FACES.size())
+	_board = MemoryBoard.new(Animals.ALL.size())
 	for index in _board.cards.size():
-		var card := MemoryCard.new(FACES[_board.cards[index]])
+		var card := MemoryCard.new(Animals.ALL[_board.cards[index]])
 		card.pressed.connect(_on_card_pressed.bind(index))
 		add_child(card)
 		_cards.append(card)

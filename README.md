@@ -3,7 +3,8 @@
 A mobile app that brings many small kids' games together in one place, like a
 games website, but built for phones and tablets.
 
-**Status:** early. The home screen and a first game (memory match) work.
+**Status:** early. The home screen and two games work: memory match and
+pop the balloons.
 
 ## Goals
 

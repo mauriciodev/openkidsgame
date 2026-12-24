@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dccna6b1cwyap"
-path="res://.godot/imported/frog.svg-891cc99e149f30212d622c4fdaf0da4a.ctex"
+uid="uid://bnyglq2ioqkqm"
+path="res://.godot/imported/elephant.svg-892616f291de2dc3d4e0acce16729a53.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/memory/art/frog.svg"
-dest_files=["res://.godot/imported/frog.svg-891cc99e149f30212d622c4fdaf0da4a.ctex"]
+source_file="res://core/art/animals/elephant.svg"
+dest_files=["res://.godot/imported/elephant.svg-892616f291de2dc3d4e0acce16729a53.ctex"]
 
 [params]
 

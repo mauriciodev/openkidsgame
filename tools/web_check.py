@@ -24,7 +24,7 @@ WEB = ROOT / "build" / "web"
 OUT = ROOT / "build" / "web_check"
 BROWSERS = ("chromium", "chromium-browser", "google-chrome")
 DEBUG_PORT = 9333
-LOAD_SECONDS = 15
+LOAD_SECONDS = 8
 PORTRAIT = (540, 960)
 LANDSCAPE = (1200, 600)
 
@@ -112,7 +112,7 @@ async def play(url):
         await browser.resize(LANDSCAPE)
         await browser.screenshot("2_home_landscape")
         await browser.resize(PORTRAIT)
-        await browser.click(270, 230)  # the first game card
+        await browser.click(140, 230)  # the first game card
         await asyncio.sleep(2)
         await browser.screenshot("3_game_portrait")
         await browser.click(110, 300)  # a memory card
@@ -120,6 +120,19 @@ async def play(url):
         await browser.screenshot("4_card_flipped")
         await browser.resize(LANDSCAPE)
         await browser.screenshot("5_game_landscape")
+        await browser.resize(PORTRAIT)
+        await browser.click(63, 63)  # the exit button
+        await asyncio.sleep(1)
+        await browser.click(400, 230)  # the second game card
+        await asyncio.sleep(3)
+        await browser.screenshot("6_balloons_portrait")
+        # Balloons move, so tap across the screen to hit some.
+        for y in (350, 550, 750):
+            for x in (100, 270, 440):
+                await browser.click(x, y)
+        await browser.screenshot("7_balloons_popping")
+        await browser.resize(LANDSCAPE)
+        await browser.screenshot("8_balloons_landscape")
         listener.cancel()
         return browser.errors
 

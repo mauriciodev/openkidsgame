@@ -16,7 +16,7 @@
 
 ## 3. Prove it expands
 
-- [ ] A second, more animated game, added without changing the hub
+- [x] A second, more animated game, added without changing the hub: balloons
 - [ ] Categories
 - [ ] Saved progress
 

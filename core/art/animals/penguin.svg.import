@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdtk3kpx8ypq3"
-path="res://.godot/imported/elephant.svg-d6221d017d40948c143001671e7cfeae.ctex"
+uid="uid://bkelysr476w1d"
+path="res://.godot/imported/penguin.svg-b22560519709a3a5dd78e041f178ad9f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/memory/art/elephant.svg"
-dest_files=["res://.godot/imported/elephant.svg-d6221d017d40948c143001671e7cfeae.ctex"]
+source_file="res://core/art/animals/penguin.svg"
+dest_files=["res://.godot/imported/penguin.svg-b22560519709a3a5dd78e041f178ad9f.ctex"]
 
 [params]
 

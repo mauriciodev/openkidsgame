@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx03pmh6vewt"
-path="res://.godot/imported/penguin.svg-d9f301d42838ba1fd460fa3696c54ddb.ctex"
+uid="uid://d1bkv6mp6otnk"
+path="res://.godot/imported/cat.svg-452e73d99cf25e33a6586abf89d4e694.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/memory/art/penguin.svg"
-dest_files=["res://.godot/imported/penguin.svg-d9f301d42838ba1fd460fa3696c54ddb.ctex"]
+source_file="res://core/art/animals/cat.svg"
+dest_files=["res://.godot/imported/cat.svg-452e73d99cf25e33a6586abf89d4e694.ctex"]
 
 [params]
 

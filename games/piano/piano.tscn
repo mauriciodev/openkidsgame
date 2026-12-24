@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://games/piano/piano.gd" id="1"]
+[ext_resource type="Script" path="res://games/piano/piano_keys.gd" id="2"]
+[ext_resource type="Texture2D" path="res://core/art/star.svg" id="3"]
+[ext_resource type="Texture2D" path="res://core/art/cake.svg" id="4"]
+[ext_resource type="Texture2D" path="res://games/piano/art/bell.svg" id="5"]
+[ext_resource type="PackedScene" path="res://core/confetti.tscn" id="6"]
+
+[sub_resource type="StyleBoxFlat" id="bar_back"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="bar_fill"]
+bg_color = Color(1, 0.79, 0.24, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Piano" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 12
+
+[node name="Songs" type="HBoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Twinkle" type="Button" parent="Column/Songs"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+icon = ExtResource("3")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Birthday" type="Button" parent="Column/Songs"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+icon = ExtResource("4")
+icon_alignment = 1
+expand_icon = true
+
+[node name="JingleBells" type="Button" parent="Column/Songs"]
+custom_minimum_size = Vector2(130, 130)
+layout_mode = 2
+icon = ExtResource("5")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Progress" type="ProgressBar" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("bar_back")
+theme_override_styles/fill = SubResource("bar_fill")
+show_percentage = false
+
+[node name="Stage" type="HBoxContainer" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="Keys" type="Control" parent="Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+script = ExtResource("2")
+
+[node name="Confetti" parent="." instance=ExtResource("6")]
+unique_name_in_owner = true

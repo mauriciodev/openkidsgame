@@ -3,9 +3,9 @@
 A mobile app that brings many small kids' games together in one place, like a
 games website, but built for phones and tablets.
 
-**Status:** early. The home screen and four games work: Party Path (a
-storytelling board game for 1 to 4 people), memory match, pop the balloons, and
-a jigsaw.
+**Status:** early. The home screen and five games work: Party Path (a
+storytelling board game for 1 to 4 people), memory match, pop the balloons, a
+jigsaw, and a piano with songs to follow.
 
 ## Goals
 
@@ -53,7 +53,7 @@ repository's **Settings > Pages**, choose **Deploy from a branch**, and select
 ### Links to each game
 
 On the web, add `#` and the game's id to the address to open it directly:
-`#party_path`, `#memory`, `#balloons` or `#jigsaw`. The browser's back button
+`#party_path`, `#memory`, `#balloons`, `#jigsaw` or `#piano`. The browser's back button
 returns to the previous screen.
 
 ### Which version is running?

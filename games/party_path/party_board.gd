@@ -34,7 +34,7 @@ const SCENERY: Array[Dictionary] = [
 	{"art": preload("res://games/party_path/art/grandpa.svg"), "at": Vector2(3.1, 1.1)},
 	{"art": preload("res://games/party_path/art/uncle.svg"), "at": Vector2(5.1, 1.1)},
 	{"art": preload("res://games/party_path/art/aunt.svg"), "at": Vector2(7.1, 1.1)},
-	{"art": preload("res://games/party_path/art/cake.svg"), "at": Vector2(6.1, 4.6)},
+	{"art": preload("res://core/art/cake.svg"), "at": Vector2(6.1, 4.6)},
 	{"art": preload("res://games/party_path/art/beach.svg"), "at": Vector2(8.1, 4.6)},
 ]
 const SCENERY_SIZE := 180.0

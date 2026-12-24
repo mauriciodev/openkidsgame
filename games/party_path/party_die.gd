@@ -24,7 +24,7 @@ const PIPS := {
 	],
 }
 
-const HAND := preload("res://games/party_path/art/hand.svg")
+const HAND := preload("res://core/art/hand.svg")
 const HAND_SIZE := 100.0
 ## Where the hand waits and where its finger touches, as fractions of the die.
 const HAND_AWAY := Vector2(0.66, 0.62)

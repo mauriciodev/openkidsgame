@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3cikevdrdbnt"
-path="res://.godot/imported/hand.svg-9f5a5f2e3d953bd0826d13294066f7bc.ctex"
+uid="uid://skad6dw4t1km"
+path="res://.godot/imported/icon.svg-18e508dc51a96a677fe973b83618402e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/party_path/art/hand.svg"
-dest_files=["res://.godot/imported/hand.svg-9f5a5f2e3d953bd0826d13294066f7bc.ctex"]
+source_file="res://games/piano/art/icon.svg"
+dest_files=["res://.godot/imported/icon.svg-18e508dc51a96a677fe973b83618402e.ctex"]
 
 [params]
 

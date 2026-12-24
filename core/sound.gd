@@ -38,6 +38,7 @@ var muted := false:
 		muted_changed.emit()
 
 var _bell: AudioStreamWAV
+var _piano: AudioStreamWAV
 var _pop: AudioStreamWAV
 var _tap: AudioStreamWAV
 var _flip: AudioStreamWAV
@@ -54,7 +55,14 @@ func _init() -> void:
 		return 0.45 * sin(turn) * exp(-5.0 * t) \
 			+ 0.16 * sin(turn * 3.0) * exp(-10.0 * t) \
 			+ 0.06 * sin(turn * 5.4) * exp(-18.0 * t))
-	_pop = _make(0.14, func(t: float) -> float:
+	_piano = _make(1.5, func(t: float) -> float:
+		# One octave below the music box: C4.
+		var turn := PI * BASE_HZ * t
+		return 0.34 * sin(turn) * exp(-2.6 * t) \
+			+ 0.17 * sin(turn * 2.0) * exp(-3.6 * t) \
+			+ 0.09 * sin(turn * 3.0) * exp(-5.0 * t) \
+			+ 0.05 * sin(turn * 4.0) * exp(-8.0 * t))
+	_pop = _make(0.14,func(t: float) -> float:
 		var turn := TAU * (240.0 * t + 22.0 * (1.0 - exp(-40.0 * t)))
 		return 0.6 * sin(turn) * exp(-28.0 * t) + 0.3 * randf_range(-1, 1) * exp(-90.0 * t))
 	_tap = _make(0.07, func(t: float) -> float:
@@ -99,6 +107,11 @@ func knock() -> void:
 func scale_note(step: int) -> void:
 	@warning_ignore("integer_division")
 	_note(MAJOR_SCALE[step % 7] + 12 * (step / 7))
+
+
+## A piano key, in semitones above C4.
+func piano(semitone: int) -> void:
+	_play(_piano, pow(2.0, semitone / 12.0))
 
 
 ## Something nice happened.

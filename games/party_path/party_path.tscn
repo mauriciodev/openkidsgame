@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://games/party_path/choose_players.gd" id="4"]
 [ext_resource type="Script" path="res://games/party_path/visit_panel.gd" id="5"]
 [ext_resource type="Texture2D" path="res://core/art/next.svg" id="6"]
-[ext_resource type="Texture2D" path="res://games/party_path/art/cake.svg" id="7"]
+[ext_resource type="Texture2D" path="res://core/art/cake.svg" id="7"]
 [ext_resource type="PackedScene" path="res://core/replay_button.tscn" id="8"]
 
 [ext_resource type="PackedScene" path="res://core/confetti.tscn" id="9"]

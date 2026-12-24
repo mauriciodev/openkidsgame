@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvos2a3pk7b4v"
-path="res://.godot/imported/cake.svg-7dd44903a51ab46e4bca5674d7c6d953.ctex"
+uid="uid://d25ry2mtetfun"
+path="res://.godot/imported/bell.svg-13ed34b9896088ccf7b25ebf8a34c1b5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/party_path/art/cake.svg"
-dest_files=["res://.godot/imported/cake.svg-7dd44903a51ab46e4bca5674d7c6d953.ctex"]
+source_file="res://games/piano/art/bell.svg"
+dest_files=["res://.godot/imported/bell.svg-13ed34b9896088ccf7b25ebf8a34c1b5.ctex"]
 
 [params]
 

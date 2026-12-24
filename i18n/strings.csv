@@ -5,6 +5,14 @@ GAME_JIGSAW,Jigsaw,Quebra-Cabeça
 JIGSAW_PICTURE,Pick a picture!,Escolha uma figura!
 JIGSAW_PIECES,How many pieces?,Quantas peças?
 GAME_MEMORY,Memory,Memória
+GAME_PIANO,Piano,Piano
+NOTE_C,C,Dó
+NOTE_D,D,Ré
+NOTE_E,E,Mi
+NOTE_F,F,Fá
+NOTE_G,G,Sol
+NOTE_A,A,Lá
+NOTE_B,B,Si
 GAME_PARTY_PATH,Party Path,Caminho da Festa
 PARTY_CHOOSE,Who's playing? The youngest picks an animal first!,Quem vai jogar? O mais novo escolhe um bicho primeiro!
 PARTY_TIME,Party time!,Festa!

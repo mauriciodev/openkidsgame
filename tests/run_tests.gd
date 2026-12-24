@@ -19,6 +19,7 @@ func _ready() -> void:
 	_test_links()
 	_test_jigsaw_cut()
 	await _test_jigsaw_playthrough()
+	await _test_piano()
 	await _test_party_playthrough([3])
 	await _test_party_playthrough([2, 4])
 	print("%d checks, %d failed" % [_checks, _failures])
@@ -180,6 +181,57 @@ func _test_jigsaw_playthrough() -> void:
 	_check(game._pieces.is_empty() and options.get_child_count() == 4, "jigsaw starts again")
 	Navigator.current_game = null
 	frame.queue_free()
+
+
+## Plays with real touch events sent through the window.
+func _test_piano() -> void:
+	var tune := Sound.BIRTHDAY.map(func(note: Vector2) -> int: return int(note.x) + 5)
+	_check(tune == Array(PianoSongs.BIRTHDAY), "the piano has the same birthday tune")
+	var frame := _open_frame(&"piano")
+	var game: Control = frame.get_node("%GameHolder").get_child(0)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var keys: PianoKeys = game.get_node("%Keys")
+	var heard: Array[int] = []
+	keys.played.connect(func(semitone: int) -> void: heard.append(semitone))
+	for semitone in 13:
+		_touch_key(keys, semitone, true, semitone)
+	for semitone in 13:
+		_touch_key(keys, semitone, false, semitone)
+	_check(heard == Array(range(13), TYPE_INT, &"", null), "13 fingers play 13 keys")
+
+	for index in PianoSongs.ALL.size():
+		var button: Button = game.get_node("%Songs").get_child(index)
+		var notes := PianoSongs.ALL[index]
+		_check(notes.min() >= 0 and notes.max() <= 12, "song %d fits the keys" % index)
+		button.pressed.emit()
+		_touch_key(keys, (notes[0] + 1) % 13)
+		_check(game._step == 0 and keys.hint == notes[0], "song %d waits for its note" % index)
+		for note: int in notes:
+			_touch_key(keys, note)
+		_check(game._step == notes.size(), "song %d can be finished" % index)
+		await get_tree().create_timer(0.9).timeout
+		_check(game._song == game.NO_SONG, "song %d ends in free play" % index)
+	var first: Button = game.get_node("%Songs").get_child(0)
+	first.pressed.emit()
+	first.pressed.emit()
+	_check(game._song == game.NO_SONG, "tapping a song again stops it")
+	Navigator.current_game = null
+	frame.queue_free()
+
+
+## Touches a key near its bottom, where no black key covers it.
+func _touch_key(keys: PianoKeys, semitone: int, pressed := true, finger := -1) -> void:
+	var rect := keys.key_rect(semitone)
+	var touch := InputEventScreenTouch.new()
+	touch.index = maxi(finger, 0)
+	touch.pressed = pressed
+	touch.position = keys.global_position + Vector2(rect.get_center().x, rect.end.y - 20)
+	get_viewport().push_input(touch, true)
+	if finger < 0:
+		var release: InputEventScreenTouch = touch.duplicate()
+		release.pressed = false
+		get_viewport().push_input(release, true)
 
 
 func _drag_piece(game: Control, piece: JigsawPiece, target: Vector2) -> void:

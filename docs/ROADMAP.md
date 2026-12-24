@@ -20,6 +20,7 @@
 - [x] A second, more animated game, added without changing the hub: balloons
 - [x] A board game for the family to share: Party Path
 - [x] A jigsaw with pictures to choose from
+- [x] A piano for free play and songs
 - [x] A link for each game on the web
 - [ ] Categories
 - [ ] Saved progress

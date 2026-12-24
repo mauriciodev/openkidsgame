@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/game_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://games/piano/art/icon.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"piano"
+title_key = "GAME_PIANO"
+icon = ExtResource("2")
+color = Color(1, 0.8, 0.87, 1)
+category = 2
+min_age = 2
+scene_path = "res://games/piano/piano.tscn"

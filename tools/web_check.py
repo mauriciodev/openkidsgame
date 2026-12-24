@@ -172,6 +172,16 @@ async def play(url):
         await browser.screenshot("balloons_1_portrait")
         await browser.resize(LANDSCAPE)
         await browser.screenshot("balloons_2_landscape")
+
+        await browser.resize(PORTRAIT)
+        await browser.follow_link("#piano")
+        await browser.click(385, 175)  # the third song
+        await browser.click(165, 900)  # its first key, twice
+        await browser.click(165, 900)
+        await asyncio.sleep(0.6)
+        await browser.screenshot("piano_1_portrait")
+        await browser.resize(LANDSCAPE)
+        await browser.screenshot("piano_2_landscape")
         listener.cancel()
         return browser.errors
 

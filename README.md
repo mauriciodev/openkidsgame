@@ -3,8 +3,7 @@
 A mobile app that brings many small kids' games together in one place, like a
 games website, but built for phones and tablets.
 
-**Status:** early. The home screen and a first game (memory match) work, with
-placeholder art.
+**Status:** early. The home screen and a first game (memory match) work.
 
 ## Goals
 
@@ -38,14 +37,14 @@ uv run tools/web_check.py # click through it, screenshots in build/web_check
 
 ### Publishing to GitHub Pages
 
-The build happens on your computer; GitHub only hosts the result.
+The build happens on your computer. Pushing it makes GitHub publish it.
 
 ```bash
-uv run tools/deploy_pages.py --dry-run # build only
-uv run tools/deploy_pages.py           # build and publish
+uv run tools/build_pages.py # test, build and commit to the gh-pages branch
+git push origin gh-pages    # publish
 ```
 
-This replaces the `gh-pages` branch. After the first deploy, open the
+You stay on your current branch throughout. After the first push, open the
 repository's **Settings > Pages**, choose **Deploy from a branch**, and select
 `gh-pages` and `/ (root)`.
 

@@ -51,6 +51,8 @@ def build():
             sys.exit(f"The export did not create {name}.")
     # Tells GitHub Pages to serve the files as they are.
     (OUT / ".nojekyll").touch()
+    # Keeps local files like .godot/ and .venv/ ignored if someone switches to the branch.
+    shutil.copy(ROOT / ".gitignore", OUT)
 
 
 def store_build():

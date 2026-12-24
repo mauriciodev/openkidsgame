@@ -79,6 +79,15 @@ class Browser:
         await asyncio.sleep(0.12)
         await self.send("Input.dispatchMouseEvent", type="mouseReleased", **at)
 
+    async def drag(self, start, end, steps=8):
+        """Slide one finger across the screen."""
+        for step in range(steps + 1):
+            x, y = (a + (b - a) * step / steps for a, b in zip(start, end))
+            kind = "touchMove" if step else "touchStart"
+            await self.send("Input.dispatchTouchEvent", type=kind, touchPoints=[{"x": x, "y": y}])
+            await asyncio.sleep(0.05)
+        await self.send("Input.dispatchTouchEvent", type="touchEnd", touchPoints=[])
+
     async def follow_link(self, link):
         await self.send("Runtime.evaluate", expression=f"location.hash = '{link}'")
         await asyncio.sleep(1)
@@ -146,6 +155,8 @@ async def play(url):
             await browser.click(x, 445)
         await browser.click(270, 730)  # start
         await asyncio.sleep(1)
+        await browser.drag((480, 400), (60, 400))  # look ahead on the board
+        await browser.screenshot("party_path_dragged")
         await browser.click(345, 863)  # the die
         await asyncio.sleep(1.5)
         await browser.screenshot("party_path")

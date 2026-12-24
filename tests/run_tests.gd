@@ -20,6 +20,7 @@ func _ready() -> void:
 	_test_jigsaw_cut()
 	await _test_jigsaw_playthrough()
 	await _test_piano()
+	await _test_party_drag()
 	await _test_party_playthrough([3])
 	await _test_party_playthrough([2, 4])
 	print("%d checks, %d failed" % [_checks, _failures])
@@ -279,6 +280,52 @@ func _test_party_rules() -> void:
 		while rules.step() < PartyRules.FINISH:
 			pass
 	_check(rules.is_over() and rules.arrived == [0, 1, 2], "over when everyone arrives")
+
+
+## Looks around the board with real touch events sent through the window.
+func _test_party_drag() -> void:
+	var frame := _open_frame(&"party_path")
+	# A phone in portrait, where half of the board is off screen.
+	frame.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	frame.size = Vector2(720, 1280)
+	var game: Control = frame.get_node("%GameHolder").get_child(0)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var choose: Control = game.get_node("%ChoosePlayers")
+	choose.get_node("%Animals").get_child(0).pressed.emit()
+	choose.get_node("%StartButton").pressed.emit()
+	await get_tree().create_timer(0.5).timeout
+	var board: PartyBoard = game.get_node("%Board")
+	_check(board.position.x == 0.0, "the board begins at the start")
+	_drag_board(game, -100)
+	_check(is_equal_approx(board.position.x, -100), "the board follows the finger")
+	_drag_board(game, -5000)
+	var finish := PartyBoard.center_of(PartyRules.FINISH).x * board.scale.x + board.position.x
+	_check(finish > 0 and finish < game.size.x, "the party can be seen")
+	_drag_board(game, 9000)
+	_check(board.position.x == 0.0, "the board stops at its edge")
+	_drag_board(game, -5000)
+	game.get_node("%Die").pressed.emit()
+	await get_tree().create_timer(0.4).timeout
+	_check(board.position.x == 0.0, "rolling goes back to the player")
+	_drag_board(game, -100)
+	_check(board.position.x == 0.0, "the board can't be dragged during a move")
+	Navigator.current_game = null
+	frame.queue_free()
+
+
+func _drag_board(game: Control, distance: float) -> void:
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = true
+	touch.position = game.global_position + Vector2(300, 300)
+	get_viewport().push_input(touch, true)
+	var drag := InputEventScreenDrag.new()
+	drag.position = touch.position
+	drag.relative = Vector2(distance, 0)
+	get_viewport().push_input(drag, true)
+	var release: InputEventScreenTouch = touch.duplicate()
+	release.pressed = false
+	get_viewport().push_input(release, true)
 
 
 ## Players with these animals press everything offered until all are at the party.

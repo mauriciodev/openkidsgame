@@ -68,6 +68,7 @@ func _begin_turn() -> void:
 
 
 func _take_turn() -> void:
+	_follow(true)
 	var value := randi_range(1, 6)
 	await _die.roll(value)
 	for count in value:
@@ -123,15 +124,34 @@ func _layout() -> void:
 		_follow(false)
 
 
+## Before rolling, players can drag the board to look around. The view goes back
+## to the player as soon as they roll.
+func _gui_input(event: InputEvent) -> void:
+	if not _board.visible or _die.disabled:
+		return
+	# Mouse events made from touches are ignored, or they would count twice.
+	var by_touch: bool = event is InputEventScreenDrag and event.index == 0
+	var by_mouse: bool = event is InputEventMouseMotion \
+		and event.device != InputEvent.DEVICE_ID_EMULATION \
+		and event.button_mask & MOUSE_BUTTON_MASK_LEFT
+	if by_touch or by_mouse:
+		if _camera:
+			_camera.kill()
+		_board.position.x = _keep_in_view(_board.position.x + event.relative.x)
+
+
+## Limits the board's position so that it always fills the view, or centers it
+## when all of it fits.
+func _keep_in_view(x: float) -> float:
+	var hidden := PartyBoard.EXTENT.x * PartyBoard.CELL * _board.scale.x - _view.x
+	return clampf(x, -hidden, 0.0) if hidden > 0.0 else -hidden / 2.0
+
+
 func _follow(animated: bool) -> void:
 	if _camera:
 		_camera.kill()
-	var width := PartyBoard.EXTENT.x * PartyBoard.CELL * _board.scale.x
-	var x := (_view.x - width) / 2.0
-	if width > _view.x:
-		var space := _rules.places[_rules.current]
-		x = _view.x / 2.0 - PartyBoard.center_of(space).x * _board.scale.x
-		x = clampf(x, _view.x - width, 0.0)
+	var space := _rules.places[_rules.current]
+	var x := _keep_in_view(_view.x / 2.0 - PartyBoard.center_of(space).x * _board.scale.x)
 	if animated:
 		_camera = create_tween()
 		_camera.tween_property(_board, "position:x", x, CAMERA_SECONDS)

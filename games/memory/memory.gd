@@ -2,12 +2,12 @@ extends Control
 ## Memory match: find the two cards with the same picture.
 
 const FACES: Array[Texture2D] = [
-	preload("res://games/memory/art/sun.svg"),
-	preload("res://games/memory/art/heart.svg"),
-	preload("res://games/memory/art/star.svg"),
-	preload("res://games/memory/art/flower.svg"),
-	preload("res://games/memory/art/fish.svg"),
-	preload("res://games/memory/art/tree.svg"),
+	preload("res://games/memory/art/cat.svg"),
+	preload("res://games/memory/art/dog.svg"),
+	preload("res://games/memory/art/rabbit.svg"),
+	preload("res://games/memory/art/frog.svg"),
+	preload("res://games/memory/art/elephant.svg"),
+	preload("res://games/memory/art/penguin.svg"),
 ]
 const GAP := 16.0
 const MISS_SECONDS := 0.9

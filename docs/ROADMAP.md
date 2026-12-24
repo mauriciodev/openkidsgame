@@ -5,12 +5,12 @@
 - [x] Choose the framework: Godot
 - [x] Create the project
 - [x] Resizable home screen built from the game registry
-- [x] Memory match game with placeholder art
+- [x] Memory match game
 - [x] Choose a license: MIT
 
 ## 2. Look and sound
 
-- [ ] Choose an art style and replace the placeholders
+- [x] SVG animals for the memory game
 - [ ] A child-friendly font
 - [ ] Sounds and a mute button
 

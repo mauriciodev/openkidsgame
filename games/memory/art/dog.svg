@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="84 86 600 600">
+  <g stroke="#1d1a26" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- tail -->
+    <path d="M496 600C560 596 604 548 598 494C594 462 554 464 554 496C554 530 530 548 496 548Z" fill="#c98550"/>
+    <!-- body -->
+    <path d="M300 390C250 450 232 530 246 610C250 650 290 662 384 662C478 662 518 650 522 610C536 530 518 450 468 390Z" fill="#c98550"/>
+    <ellipse cx="384" cy="540" rx="56" ry="92" fill="#fbe3c4" stroke="none"/>
+    <!-- paws -->
+    <ellipse cx="322" cy="640" rx="56" ry="34" fill="#c98550"/>
+    <ellipse cx="446" cy="640" rx="56" ry="34" fill="#c98550"/>
+    <path d="M306 646V664M338 646V664M430 646V664M462 646V664" fill="none" stroke-width="8"/>
+    <!-- collar -->
+    <path d="M300 380C330 410 438 410 468 380L480 424C444 472 324 472 288 424Z" fill="#e8483f"/>
+    <!-- head -->
+    <path d="M384 148C284 148 220 214 220 292C220 376 290 424 384 424C478 424 548 376 548 292C548 214 484 148 384 148Z" fill="#c98550"/>
+    <!-- ears -->
+    <path d="M288 166C226 156 172 214 166 304C162 366 206 392 234 352C256 318 250 236 288 166Z" fill="#7d4a2c"/>
+    <path d="M480 166C542 156 596 214 602 304C606 366 562 392 534 352C512 318 518 236 480 166Z" fill="#7d4a2c"/>
+    <!-- face -->
+    <ellipse cx="384" cy="350" rx="82" ry="58" fill="#fbe3c4" stroke="none"/>
+    <circle cx="318" cy="268" r="32" fill="#1d1a26" stroke="none"/>
+    <circle cx="450" cy="268" r="32" fill="#1d1a26" stroke="none"/>
+    <circle cx="328" cy="256" r="11" fill="#fff" stroke="none"/>
+    <circle cx="460" cy="256" r="11" fill="#fff" stroke="none"/>
+    <circle cx="278" cy="334" r="20" fill="#ff7d6b" stroke="none"/>
+    <circle cx="490" cy="334" r="20" fill="#ff7d6b" stroke="none"/>
+    <path d="M362 368V390C362 414 406 414 406 390V368Z" fill="#ff7d8f" stroke-width="8"/>
+    <ellipse cx="384" cy="318" rx="28" ry="19" fill="#1d1a26" stroke="none"/>
+    <path d="M336 352C340 380 380 380 384 346C388 380 428 380 432 352M384 334V348" fill="none"/>
+  </g>
+</svg>

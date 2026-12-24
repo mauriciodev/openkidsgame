@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcnpcfiql477g"
-path="res://.godot/imported/heart.svg-2266bb918c3c5d7c48408016087794fa.ctex"
+uid="uid://cdtk3kpx8ypq3"
+path="res://.godot/imported/elephant.svg-d6221d017d40948c143001671e7cfeae.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/memory/art/heart.svg"
-dest_files=["res://.godot/imported/heart.svg-2266bb918c3c5d7c48408016087794fa.ctex"]
+source_file="res://games/memory/art/elephant.svg"
+dest_files=["res://.godot/imported/elephant.svg-d6221d017d40948c143001671e7cfeae.ctex"]
 
 [params]
 

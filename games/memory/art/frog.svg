@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="84 86 600 600">
+  <g stroke="#1d1a26" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- back legs -->
+    <ellipse cx="236" cy="580" rx="66" ry="80" fill="#4fae5c"/>
+    <ellipse cx="532" cy="580" rx="66" ry="80" fill="#4fae5c"/>
+    <!-- body -->
+    <path d="M296 390C250 450 236 530 250 606C256 646 296 658 384 658C472 658 512 646 518 606C532 530 518 450 472 390Z" fill="#66cc6f"/>
+    <ellipse cx="384" cy="544" rx="84" ry="90" fill="#d8f5b0" stroke="none"/>
+    <!-- feet -->
+    <path d="M330 616C270 616 206 632 196 652C192 668 214 672 232 662C244 676 270 676 282 662C296 676 330 674 344 652Z" fill="#66cc6f"/>
+    <path d="M438 616C498 616 562 632 572 652C576 668 554 672 536 662C524 676 498 676 486 662C472 676 438 674 424 652Z" fill="#66cc6f"/>
+    <!-- eye bumps -->
+    <circle cx="290" cy="184" r="66" fill="#66cc6f"/>
+    <circle cx="478" cy="184" r="66" fill="#66cc6f"/>
+    <!-- head -->
+    <path d="M384 196C270 196 194 240 194 316C194 392 276 430 384 430C492 430 574 392 574 316C574 240 498 196 384 196Z" fill="#66cc6f"/>
+    <!-- hide the outline between the bumps and the head -->
+    <circle cx="290" cy="190" r="58" fill="#66cc6f" stroke="none"/>
+    <circle cx="478" cy="190" r="58" fill="#66cc6f" stroke="none"/>
+    <!-- face -->
+    <circle cx="290" cy="184" r="42" fill="#fff" stroke-width="8"/>
+    <circle cx="478" cy="184" r="42" fill="#fff" stroke-width="8"/>
+    <circle cx="294" cy="188" r="28" fill="#1d1a26" stroke="none"/>
+    <circle cx="474" cy="188" r="28" fill="#1d1a26" stroke="none"/>
+    <circle cx="303" cy="177" r="10" fill="#fff" stroke="none"/>
+    <circle cx="483" cy="177" r="10" fill="#fff" stroke="none"/>
+    <circle cx="246" cy="328" r="22" fill="#ff8f7d" stroke="none"/>
+    <circle cx="522" cy="328" r="22" fill="#ff8f7d" stroke="none"/>
+    <circle cx="368" cy="276" r="6" fill="#1d1a26" stroke="none"/>
+    <circle cx="400" cy="276" r="6" fill="#1d1a26" stroke="none"/>
+    <path d="M286 326C320 396 448 396 482 326" fill="none"/>
+  </g>
+</svg>

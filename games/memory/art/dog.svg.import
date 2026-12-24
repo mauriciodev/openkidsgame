@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bw3elkw76spjt"
-path="res://.godot/imported/fish.svg-170023d92f2b7c12f96c6ee707975eed.ctex"
+uid="uid://cdlrhavi3sh7g"
+path="res://.godot/imported/dog.svg-37d75de05e07d528a8ebaec0e0482a20.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/memory/art/fish.svg"
-dest_files=["res://.godot/imported/fish.svg-170023d92f2b7c12f96c6ee707975eed.ctex"]
+source_file="res://games/memory/art/dog.svg"
+dest_files=["res://.godot/imported/dog.svg-37d75de05e07d528a8ebaec0e0482a20.ctex"]
 
 [params]
 

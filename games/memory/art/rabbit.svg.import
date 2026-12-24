@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnu5nwtox2w36"
-path="res://.godot/imported/sun.svg-10ee07215e0a7a71eae65e49c40a91c6.ctex"
+uid="uid://cwbq3o74c01ry"
+path="res://.godot/imported/rabbit.svg-0e6b87281c7995b8d313d5b34b9e65a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/memory/art/sun.svg"
-dest_files=["res://.godot/imported/sun.svg-10ee07215e0a7a71eae65e49c40a91c6.ctex"]
+source_file="res://games/memory/art/rabbit.svg"
+dest_files=["res://.godot/imported/rabbit.svg-0e6b87281c7995b8d313d5b34b9e65a3.ctex"]
 
 [params]
 

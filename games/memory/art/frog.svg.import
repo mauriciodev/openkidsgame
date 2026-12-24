@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n4rrcj7p87nq"
-path="res://.godot/imported/tree.svg-f5e78be01218c3a12f0484623165e832.ctex"
+uid="uid://dccna6b1cwyap"
+path="res://.godot/imported/frog.svg-891cc99e149f30212d622c4fdaf0da4a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/memory/art/tree.svg"
-dest_files=["res://.godot/imported/tree.svg-f5e78be01218c3a12f0484623165e832.ctex"]
+source_file="res://games/memory/art/frog.svg"
+dest_files=["res://.godot/imported/frog.svg-891cc99e149f30212d622c4fdaf0da4a.ctex"]
 
 [params]
 

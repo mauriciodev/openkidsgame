@@ -274,7 +274,13 @@ func _test_find_animal_playthrough() -> void:
 				break
 		_check(game._round == turn, "the wrong animal changes nothing")
 		_check(target._motion == null, "round %d gives no hint by itself" % turn)
-		game.get_node("%Hint").pressed.emit()
+		var hint: Button = game.get_node("%Hint")
+		var timer: Timer = game.get_node("%HintTimer")
+		_check(hint.disabled and timer.time_left > 10.0, "round %d starts without hints" % turn)
+		timer.start(0.05)
+		await timer.timeout
+		_check(not hint.disabled, "the timer wakes the hint button in round %d" % turn)
+		hint.pressed.emit()
 		await get_tree().create_timer(0.1).timeout
 		_check(target.offset_y < 0.0, "the hint button makes it hop in round %d" % turn)
 		await get_tree().create_timer(0.7).timeout

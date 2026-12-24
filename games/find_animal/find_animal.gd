@@ -1,10 +1,13 @@
 extends Control
 ## Find the animal: the card shows who to look for in the crowd. Only one animal
 ## looks exactly like that; the others share its hat or its kind, or neither.
-## The game is about looking patiently, so hints come only from the hint button.
+## The game is about looking patiently, so hints come only from the hint button,
+## which wakes up after a while in each round.
 
 ## How big the animals are in each round. Smaller ones make a bigger crowd.
 const SIZES: Array[float] = [190.0, 150.0, 122.0]
+## How long to look before the hint button can be used.
+const HINT_SECONDS := 20.0
 const CARD_SIDE := 118.0
 
 var _round := 0
@@ -19,6 +22,8 @@ var _crowd: Array[Critter] = []
 @onready var _stars: HBoxContainer = %Stars
 @onready var _replay: Button = %Replay
 @onready var _confetti: CPUParticles2D = %Confetti
+@onready var _hint: Button = %Hint
+@onready var _hint_timer: Timer = %HintTimer
 
 
 func _ready() -> void:
@@ -27,7 +32,8 @@ func _ready() -> void:
 	resized.connect(_layout)
 	_layout()
 	_replay.pressed.connect(_start)
-	%Hint.pressed.connect(_give_hint)
+	_hint.pressed.connect(_give_hint)
+	_hint_timer.timeout.connect(_hint.set_disabled.bind(false))
 	_start.call_deferred()
 
 
@@ -46,6 +52,7 @@ func _begin_round() -> void:
 	_used.append(look)
 	_gather(look)
 	_show_stars()
+	_hint_timer.start(HINT_SECONDS)
 
 
 func _show_stars() -> void:
@@ -160,6 +167,8 @@ func _give_hint() -> void:
 
 func _find() -> void:
 	_looking = false
+	_hint_timer.stop()
+	_hint.disabled = true
 	_round += 1
 	_show_stars()
 	for critter in _crowd:

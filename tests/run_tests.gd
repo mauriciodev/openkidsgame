@@ -20,6 +20,8 @@ func _ready() -> void:
 	_test_jigsaw_cut()
 	await _test_jigsaw_playthrough()
 	await _test_piano()
+	_test_find_animal_crowds()
+	await _test_find_animal_playthrough()
 	await _test_party_drag()
 	await _test_party_playthrough([3])
 	await _test_party_playthrough([2, 4])
@@ -232,6 +234,68 @@ func _test_piano() -> void:
 	_check(game._song == game.NO_SONG, "tapping a song again stops it")
 	Navigator.current_game = null
 	frame.queue_free()
+
+
+func _test_find_animal_crowds() -> void:
+	var game := preload("res://games/find_animal/find_animal.gd")
+	for area: Vector2 in [Vector2(672, 900), Vector2(1392, 390), Vector2(900, 900)]:
+		var last := 0
+		for side in game.SIZES:
+			var spots: Array[Vector2] = game.spread(area, side)
+			_check(spots.size() > last, "%s: smaller animals make a bigger crowd" % area)
+			last = spots.size()
+			var inside := true
+			for spot in spots:
+				# Allows for the small random shifts.
+				var body := Rect2(spot - Vector2(side * 0.4, side), Vector2(side * 0.8, side))
+				inside = inside and Rect2(Vector2.ZERO, area).encloses(body)
+			_check(inside, "%s: everyone of size %d fits" % [area, side])
+
+
+## Finds everyone with real touch events sent through the window.
+func _test_find_animal_playthrough() -> void:
+	var frame := _open_frame(&"find_animal")
+	var game: Control = frame.get_node("%GameHolder").get_child(0)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var searched := {}
+	for turn in game.SIZES.size():
+		var target: Critter = game._target
+		var twins: Array = game._crowd.filter(
+			func(critter: Critter) -> bool: return critter.look == target.look
+		)
+		_check(twins.size() == 1, "round %d has exactly one to find" % turn)
+		_check(target.look.y != Critter.NO_HAT, "round %d looks for a hat" % turn)
+		_check(game._card.get_child(-1).look == target.look, "round %d shows who to find" % turn)
+		searched[target.look] = true
+		for critter: Critter in game._crowd:
+			if critter.head().distance_to(target.head()) > target.side:
+				_touch_meadow(game, critter.head())
+				break
+		_check(game._round == turn, "the wrong animal changes nothing")
+		_touch_meadow(game, target.head())
+		_check(game._round == turn + 1, "round %d is won by touching it" % turn)
+		_touch_meadow(game, target.head())
+		_check(game._round == turn + 1, "touching it again counts once")
+		await get_tree().create_timer(1.7).timeout
+	_check(searched.size() == game.SIZES.size(), "each round looks for someone new")
+	var replay: Button = game.get_node("%Replay")
+	_check(replay.visible, "find the animal replay button appears")
+	replay.pressed.emit()
+	_check(game._round == 0 and not replay.visible, "find the animal starts again")
+	game._give_hint()
+	Navigator.current_game = null
+	frame.queue_free()
+
+
+func _touch_meadow(game: Control, point: Vector2) -> void:
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = true
+	touch.position = game.get_node("%Meadow").global_position + point
+	get_viewport().push_input(touch, true)
+	var release: InputEventScreenTouch = touch.duplicate()
+	release.pressed = false
+	get_viewport().push_input(release, true)
 
 
 func _press_letter(letter: Key, pressed: bool, echo := false) -> void:

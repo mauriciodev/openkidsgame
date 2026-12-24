@@ -21,6 +21,7 @@
 - [x] A board game for the family to share: Party Path
 - [x] A jigsaw with pictures to choose from
 - [x] A piano for free play and songs
+- [x] Finding an animal in a crowd
 - [x] A link for each game on the web
 - [x] Full screen, offline play and Add to Home Screen on the web
 - [ ] Categories

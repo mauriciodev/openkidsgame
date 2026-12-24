@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/game_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://games/find_animal/art/icon.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"find_animal"
+title_key = "GAME_FIND_ANIMAL"
+icon = ExtResource("2")
+color = Color(1, 0.93, 0.6, 1)
+category = 0
+min_age = 3
+scene_path = "res://games/find_animal/find_animal.tscn"

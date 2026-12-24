@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://games/find_animal/find_animal.gd" id="1"]
+[ext_resource type="Texture2D" path="res://core/art/star.svg" id="2"]
+[ext_resource type="PackedScene" path="res://core/replay_button.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://core/confetti.tscn" id="4"]
+
+[sub_resource type="StyleBoxFlat" id="grass"]
+bg_color = Color(0.72, 0.9, 0.6, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
+[node name="FindAnimal" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Column" type="BoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 16
+vertical = true
+
+[node name="Bar" type="BoxContainer" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Frame" type="PanelContainer" parent="Column/Bar"]
+layout_mode = 2
+
+[node name="Card" type="Control" parent="Column/Bar/Frame"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 140)
+layout_mode = 2
+
+[node name="Stars" type="HBoxContainer" parent="Column/Bar"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="Column/Bar/Stars"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="Column/Bar/Stars"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="Column/Bar/Stars"]
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Meadow" type="Panel" parent="Column"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("grass")
+
+[node name="Replay" parent="." instance=ExtResource("3")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+
+[node name="Confetti" parent="." instance=ExtResource("4")]
+unique_name_in_owner = true
+
+[node name="Hint" type="Timer" parent="."]
+unique_name_in_owner = true
+one_shot = true

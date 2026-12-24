@@ -192,6 +192,12 @@ async def play(url):
         await browser.screenshot("balloons_2_landscape")
 
         await browser.resize(PORTRAIT)
+        await browser.follow_link("#find_animal")
+        await browser.screenshot("find_animal_1_portrait")
+        await browser.resize(LANDSCAPE)
+        await browser.screenshot("find_animal_2_landscape")
+
+        await browser.resize(PORTRAIT)
         await browser.follow_link("#piano")
         await browser.click(385, 175)  # the third song
         await browser.click(165, 900)  # its first key, twice

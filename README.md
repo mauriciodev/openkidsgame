@@ -36,6 +36,19 @@ uv run python -m http.server 8000 --directory build/web # play at localhost:8000
 uv run tools/web_check.py # click through it, screenshots in build/web_check
 ```
 
+### Publishing to GitHub Pages
+
+The build happens on your computer; GitHub only hosts the result.
+
+```bash
+uv run tools/deploy_pages.py --dry-run # build only
+uv run tools/deploy_pages.py           # build and publish
+```
+
+This replaces the `gh-pages` branch. After the first deploy, open the
+repository's **Settings > Pages**, choose **Deploy from a branch**, and select
+`gh-pages` and `/ (root)`.
+
 Python is only for development tools. Add packages with `uv add`, not `pip`.
 
 ## Documentation

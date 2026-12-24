@@ -58,6 +58,10 @@ func _on_players_chosen(animals: Array[Texture2D]) -> void:
 
 func _begin_turn() -> void:
 	_portrait.texture = _animals[_rules.current]
+	_portrait.pivot_offset = _portrait.size / 2.0
+	_portrait.scale = Vector2.ONE * 0.4
+	var pop_up := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	pop_up.tween_property(_portrait, "scale", Vector2.ONE, 0.45)
 	_board.bring_forward(_rules.current)
 	_follow(true)
 	_die.invite()

@@ -24,29 +24,59 @@ const PIPS := {
 	],
 }
 
+const HAND := preload("res://games/party_path/art/hand.svg")
+const HAND_SIZE := 100.0
+## Where the hand waits and where its finger touches, as fractions of the die.
+const HAND_AWAY := Vector2(0.66, 0.62)
+const HAND_TOUCHING := Vector2(0.42, 0.42)
+const GLOW := Color("ffb300")
+const INVITE_SECONDS := 1.1
+
 var _face := 6
 var _invitation: Tween
+## How far the hand is pressing the die, from 0 to 1.
+var _press := 0.0
+var _hand := TextureRect.new()
 
 
 func _init() -> void:
 	add_to_group(Sound.OWN_SOUND)
+	_hand.texture = HAND
+	_hand.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_hand.size = Vector2.ONE * HAND_SIZE
+	_hand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hand.hide()
+	add_child(_hand)
 
 
-## Lets the player roll, wobbling to show that it's waiting.
+## Lets the player roll: a hand taps the glowing die until they do.
 func invite() -> void:
 	disabled = false
-	modulate = Color.WHITE
-	pivot_offset = size / 2.0
+	_hand.show()
+	_animate_invitation(0.0)
 	_invitation = create_tween().set_loops()
-	_invitation.tween_interval(0.8)
-	for angle: float in [0.12, -0.12, 0.08, 0.0]:
-		_invitation.tween_property(self, "rotation", angle, 0.1)
+	_invitation.tween_method(_animate_invitation, 0.0, 1.0, INVITE_SECONDS)
+
+
+func _animate_invitation(time: float) -> void:
+	_press = pow(sin(PI * time), 2.0)
+	_hand.position = HAND_AWAY.lerp(HAND_TOUCHING, _press) * size
+	pivot_offset = size / 2.0
+	scale = Vector2.ONE * lerpf(1.06, 0.96, _press)
+	queue_redraw()
+
+
+func _stop_invitation() -> void:
+	if _invitation:
+		_invitation.kill()
+	_hand.hide()
+	scale = Vector2.ONE
+	queue_redraw()
 
 
 func roll(value: int) -> void:
 	disabled = true
-	if _invitation:
-		_invitation.kill()
+	_stop_invitation()
 	pivot_offset = size / 2.0
 	var tween := create_tween()
 	for tumble in TUMBLES:
@@ -67,5 +97,12 @@ func _show_face(face: int) -> void:
 
 
 func _draw() -> void:
+	if _hand.visible:
+		var ring := StyleBoxFlat.new()
+		ring.draw_center = false
+		ring.border_color = GLOW
+		ring.set_border_width_all(int(lerpf(8.0, 13.0, _press)))
+		ring.set_corner_radius_all(40)
+		draw_style_box(ring, Rect2(Vector2.ZERO, size).grow(10.0))
 	for pip: Vector2 in PIPS[_face]:
 		draw_circle(pip * size, size.x * 0.09, INK)

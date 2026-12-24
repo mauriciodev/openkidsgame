@@ -179,8 +179,11 @@ func _test_party_playthrough(picks: Array[int]) -> void:
 	var die: Button = game.get_node("%Die")
 	var proceed: Button = game.get_node("%ContinueButton")
 	var deadline := Time.get_ticks_msec() + 25000
+	var wrong_cues := 0
 	while Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
+		if die._hand.visible == die.disabled:
+			wrong_cues += 1
 		if party.visible:
 			if not proceed.visible:
 				break
@@ -195,6 +198,7 @@ func _test_party_playthrough(picks: Array[int]) -> void:
 			die.pressed.emit()
 	_check(party.visible and game._rules.is_over(), "all players reach the party")
 	_check(visits == picks.size() * PartyRules.HEARTS.size(), "each player visits on every heart")
+	_check(wrong_cues == 0, "the hand shows exactly when it's time to roll")
 	_check(wrong_places == 0, "each visit shows the place on that heart")
 	game.get_node("%Replay").pressed.emit()
 	_check(choose.visible and not party.visible, "party replay chooses players again")

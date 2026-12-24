@@ -7,7 +7,9 @@ Nothing is published until you push. GitHub Pages then deploys the branch.
 Your current branch and files are left alone.
 """
 
+import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -49,10 +51,37 @@ def build():
     for name in ("index.html", "index.js", "index.wasm", "index.pck"):
         if not (OUT / name).is_file():
             sys.exit(f"The export did not create {name}.")
+    finish_service_worker(OUT)
     # Tells GitHub Pages to serve the files as they are.
     (OUT / ".nojekyll").touch()
     # Keeps local files like .godot/ and .venv/ ignored if someone switches to the branch.
     shutil.copy(ROOT / ".gitignore", OUT)
+
+
+def finish_service_worker(folder):
+    """Adjust the script that keeps the game in the browser for offline play."""
+    worker = folder / "index.service.worker.js"
+    code = worker.read_text()
+    digest = hashlib.sha256()
+    for path in sorted(folder.iterdir()):
+        if path != worker:
+            digest.update(path.name.encode() + path.read_bytes())
+    changes = (
+        # Godot's version is random. This one changes only when the game does.
+        (r"const CACHE_VERSION = '[^']*'", f"const CACHE_VERSION = '{digest.hexdigest()[:16]}'"),
+        # Keep every file, so the game works offline after the first visit and an
+        # update is complete before it replaces the old version. Ask the server
+        # instead of trusting the browser's recent copies, or an update could
+        # keep files from the version before it.
+        (r"cache\.addAll\(CACHED_FILES\)",
+         "cache.addAll(FULL_CACHE.map((name) => new Request(name, { cache: 'no-cache' })))"),
+        (r"self\.fetch\(event\.request\)", "self.fetch(event.request, { cache: 'no-cache' })"),
+    )
+    for pattern, replacement in changes:
+        code, count = re.subn(pattern, replacement, code)
+        if count != 1:
+            sys.exit(f"Godot's service worker has changed: {pattern} was found {count} times.")
+    worker.write_text(code)
 
 
 def store_build():

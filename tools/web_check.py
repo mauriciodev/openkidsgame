@@ -144,6 +144,13 @@ async def play(url):
         await asyncio.sleep(1)
         await browser.expect("location.hash", "")
         await browser.screenshot("home_1_portrait")
+        await browser.click(363, 63)  # the full screen button
+        await asyncio.sleep(1)
+        await browser.expect("document.fullscreenElement != null", True)
+        await browser.screenshot("home_1b_full_screen")
+        await browser.click(363, 63)
+        await asyncio.sleep(1)
+        await browser.expect("document.fullscreenElement != null", False)
         await browser.resize(LANDSCAPE)
         await browser.screenshot("home_2_landscape")
 

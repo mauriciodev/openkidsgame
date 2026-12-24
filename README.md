@@ -50,6 +50,16 @@ You stay on your current branch throughout. After the first push, open the
 repository's **Settings > Pages**, choose **Deploy from a branch**, and select
 `gh-pages` and `/ (root)`.
 
+### On a phone or tablet
+
+The website can be installed from the browser's menu with **Add to Home
+Screen**. It then opens full screen from its own icon. In a browser, the button
+beside the sound button fills the screen, where the browser allows it.
+
+After the first visit the published site also works offline. When a new version
+is out, the game downloads it in the background and changes to it on the home
+screen, never during a game.
+
 ### Playing the piano from a keyboard
 
 `A S D F G H J K` are the white keys, and `W E T Y U` the black ones above them.

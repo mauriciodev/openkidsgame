@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://core/fit_label.gd" id="3"]
 [ext_resource type="PackedScene" path="res://core/mute_button.tscn" id="4"]
 [ext_resource type="Script" path="res://hub/version_label.gd" id="5"]
+[ext_resource type="PackedScene" path="res://core/full_screen_button.tscn" id="6"]
 
 [node name="Home" type="Control"]
 layout_mode = 3
@@ -35,6 +36,9 @@ text = "APP_TITLE"
 horizontal_alignment = 1
 script = ExtResource("3")
 max_font_size = 72
+
+[node name="FullScreenButton" parent="SafeArea/Column/Bar" instance=ExtResource("6")]
+layout_mode = 2
 
 [node name="MuteButton" parent="SafeArea/Column/Bar" instance=ExtResource("4")]
 layout_mode = 2

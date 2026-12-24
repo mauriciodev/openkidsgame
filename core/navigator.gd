@@ -6,6 +6,18 @@ extends Node
 
 const HOME_SCENE := "res://hub/home.tscn"
 const GAME_FRAME_SCENE := "res://core/game_frame.tscn"
+## Puts the downloaded version in charge, then loads the home screen from it.
+## Godot's own pwa_update() reopens the link the page was first opened with,
+## which may be a game.
+const UPDATE := """
+	navigator.serviceWorker.getRegistration().then((registration) => {
+		if (!registration || !registration.waiting) return;
+		navigator.serviceWorker.addEventListener('controllerchange', () => {
+			location.replace(location.pathname + location.search);
+		}, { once: true });
+		registration.waiting.postMessage('claim');
+	});
+"""
 
 var current_game: GameDefinition
 
@@ -23,6 +35,8 @@ func _ready() -> void:
 	_window.addEventListener("hashchange", _link_callback)
 	# The home screen isn't loaded yet, so wait before replacing it.
 	follow_link.call_deferred(_window.location.hash)
+	JavaScriptBridge.pwa_update_available.connect(_update_if_home)
+	_update_if_home()
 
 
 func open_game(game: GameDefinition) -> void:
@@ -41,6 +55,7 @@ func go_home() -> void:
 		var address: String = _window.location.pathname + _window.location.search
 		_window.history.pushState(null, "", address)
 	get_tree().change_scene_to_file(HOME_SCENE)
+	_update_if_home()
 
 
 ## Goes where a link such as "#jigsaw" points. Unknown links go home.
@@ -52,6 +67,15 @@ func follow_link(link: String) -> void:
 		open_game(game)
 	else:
 		go_home()
+
+
+## Browsers keep a copy of the game for playing offline, and download a new
+## version in the background. This reloads the page with it, but never during a
+## game.
+func _update_if_home() -> void:
+	if _window and current_game == null and _window.location.hash == "" \
+			and JavaScriptBridge.pwa_needs_update():
+		JavaScriptBridge.eval(UPDATE)
 
 
 func _on_link_changed(_arguments: Array) -> void:

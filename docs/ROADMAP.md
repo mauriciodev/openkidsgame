@@ -22,6 +22,7 @@
 - [x] A jigsaw with pictures to choose from
 - [x] A piano for free play and songs
 - [x] A link for each game on the web
+- [x] Full screen, offline play and Add to Home Screen on the web
 - [ ] Categories
 - [ ] Saved progress
 

@@ -200,6 +200,11 @@ func _test_piano() -> void:
 	for semitone in 13:
 		_touch_key(keys, semitone, false, semitone)
 	_check(heard == Array(range(13), TYPE_INT, &"", null), "13 fingers play 13 keys")
+	var stray := InputEventMouseMotion.new()
+	stray.button_mask = MOUSE_BUTTON_MASK_LEFT
+	stray.position = keys.global_position + keys.key_rect(0).get_center()
+	get_viewport().push_input(stray, true)
+	_check(keys._held.is_empty(), "a mouse that didn't click holds no key")
 
 	for index in PianoSongs.ALL.size():
 		var button: Button = game.get_node("%Songs").get_child(index)

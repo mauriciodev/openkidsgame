@@ -82,8 +82,11 @@ func _gui_input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag:
 		_move(event.index, event.position)
 	elif event is InputEventMouse and event.device != InputEvent.DEVICE_ID_EMULATION:
-		if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT:
-			_move(MOUSE, event.position)
+		if event is InputEventMouseMotion:
+			# Browsers also send mouse movements after touches, with the button
+			# apparently down, so only follow a mouse that really clicked.
+			if _held.has(MOUSE):
+				_move(MOUSE, event.position)
 		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed:
 				_move(MOUSE, event.position)

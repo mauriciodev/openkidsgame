@@ -11,6 +11,7 @@ var _places: Dictionary[int, Dictionary] = {}
 ## The part of the game area used by the board.
 var _view := Vector2.ZERO
 var _camera: Tween
+var _mouse_down := false
 
 @onready var _board: PartyBoard = %Board
 @onready var _hud: BoxContainer = %Hud
@@ -127,13 +128,15 @@ func _layout() -> void:
 ## Before rolling, players can drag the board to look around. The view goes back
 ## to the player as soon as they roll.
 func _gui_input(event: InputEvent) -> void:
+	# Mouse events made from touches are ignored, or they would count twice.
+	# Browsers also send some of their own, so only follow a real click.
+	var is_mouse := event is InputEventMouse and event.device != InputEvent.DEVICE_ID_EMULATION
+	if is_mouse and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		_mouse_down = event.pressed
 	if not _board.visible or _die.disabled:
 		return
-	# Mouse events made from touches are ignored, or they would count twice.
 	var by_touch: bool = event is InputEventScreenDrag and event.index == 0
-	var by_mouse: bool = event is InputEventMouseMotion \
-		and event.device != InputEvent.DEVICE_ID_EMULATION \
-		and event.button_mask & MOUSE_BUTTON_MASK_LEFT
+	var by_mouse := is_mouse and _mouse_down and event is InputEventMouseMotion
 	if by_touch or by_mouse:
 		if _camera:
 			_camera.kill()

@@ -1,0 +1,29 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxFlat" id="normal"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+shadow_color = Color(0.24, 0.227, 0.361, 0.2)
+shadow_size = 4
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxEmpty" id="focus"]
+
+[resource]
+default_font_size = 40
+Button/colors/font_color = Color(0.24, 0.227, 0.361, 1)
+Button/colors/font_hover_color = Color(0.24, 0.227, 0.361, 1)
+Button/colors/font_pressed_color = Color(0.24, 0.227, 0.361, 1)
+Button/styles/disabled = SubResource("normal")
+Button/styles/focus = SubResource("focus")
+Button/styles/hover = SubResource("normal")
+Button/styles/normal = SubResource("normal")
+Button/styles/pressed = SubResource("normal")
+Label/colors/font_color = Color(0.24, 0.227, 0.361, 1)

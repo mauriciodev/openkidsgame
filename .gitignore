@@ -1,0 +1,34 @@
+# Godot (commit the *.import and *.uid files; they are part of the project)
+.godot/
+*.translation
+/android/
+
+# Exported builds
+/build/
+*.apk
+*.aab
+*.ipa
+
+# Python tools (commit uv.lock)
+.venv/
+__pycache__/
+
+# Signing keys and secrets: never commit
+export_credentials.cfg
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+*.log
+*~
+
+# Claude Code personal settings
+.claude/settings.local.json

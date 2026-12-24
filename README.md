@@ -1,0 +1,49 @@
+# Open Kids Game
+
+A mobile app that brings many small kids' games together in one place, like a
+games website, but built for phones and tablets.
+
+**Status:** early. The home screen and a first game (memory match) work, with
+placeholder art.
+
+## Goals
+
+- One home screen where kids pick a game by picture, not by reading.
+- Adding a game should not require changing the home screen.
+- Games work offline.
+- Safe for kids: no ads, tracking or external links in the kids' area.
+
+## Running it
+
+Built with [Godot](https://godotengine.org) 4.7.2 (standard version, GDScript).
+
+```bash
+godot --path . --import                              # once after cloning
+godot --path .                                       # play
+godot --path . --editor                              # open the editor
+godot --headless --path . res://tests/run_tests.tscn # run the tests
+```
+
+### Web version
+
+Needs Godot's 4.7.2 `web_nothreads` export templates. The check also needs
+[uv](https://docs.astral.sh/uv/) and Chromium or Chrome.
+
+```bash
+mkdir -p build/web
+godot --headless --path . --export-release "Web" build/web/index.html
+uv run python -m http.server 8000 --directory build/web # play at localhost:8000
+uv run tools/web_check.py # click through it, screenshots in build/web_check
+```
+
+Python is only for development tools. Add packages with `uv add`, not `pip`.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md): framework choice, structure, UI rules
+- [Adding a game](docs/ADDING_A_GAME.md): the steps, plus preparing art
+- [Roadmap](docs/ROADMAP.md): what gets built, in order
+
+## License
+
+[MIT](LICENSE)

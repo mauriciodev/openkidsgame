@@ -16,6 +16,9 @@ func _ready() -> void:
 	await _test_memory_playthrough()
 	await _test_balloons_playthrough()
 	_test_party_rules()
+	_test_links()
+	_test_jigsaw_cut()
+	await _test_jigsaw_playthrough()
 	await _test_party_playthrough([3])
 	await _test_party_playthrough([2, 4])
 	print("%d checks, %d failed" % [_checks, _failures])
@@ -120,6 +123,78 @@ func _open_frame(id: StringName) -> Control:
 	var frame: Control = load("res://core/game_frame.tscn").instantiate()
 	add_child(frame)
 	return frame
+
+
+func _test_links() -> void:
+	for game in GameRegistry.all():
+		_check(GameRegistry.find(game.id) == game, "link finds %s" % game.id)
+		_check(String(game.id).uri_encode() == String(game.id), "%s works in a link" % game.id)
+	_check(GameRegistry.find(&"nothing") == null, "unknown links find no game")
+	_check(GameRegistry.find(&"") == null, "an empty link finds no game")
+
+
+func _test_jigsaw_cut() -> void:
+	var picture := Vector2(768, 768)
+	for grid: Vector2i in preload("res://games/jigsaw/choose_puzzle.gd").GRIDS:
+		var cut := JigsawCut.new(grid, picture)
+		var area := 0.0
+		var valid := true
+		for y in grid.y:
+			for x in grid.x:
+				var outline := cut.outline_of(Vector2i(x, y))
+				valid = valid and not Geometry2D.triangulate_polygon(outline).is_empty()
+				for index in outline.size():
+					area += outline[index - 1].cross(outline[index]) / 2.0
+		_check(valid, "%s pieces have clean shapes" % grid)
+		_check(absf(area - picture.x * picture.y) < 10.0, "%s pieces cover the picture" % grid)
+
+
+## Solves a puzzle with real touch events sent through the window.
+func _test_jigsaw_playthrough() -> void:
+	var frame := _open_frame(&"jigsaw")
+	var game: Control = frame.get_node("%GameHolder").get_child(0)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var options: Node = game.get_node("%ChoosePuzzle").get_node("%Options")
+	options.get_child(1).pressed.emit()
+	options.get_child(2).pressed.emit()
+	_check(game._pieces.size() == 9, "nine pieces")
+	await get_tree().create_timer(0.3).timeout
+	var tray_clear := true
+	for piece: JigsawPiece in game._pieces:
+		var spot: Vector2 = game._table.position + piece.position * game._table.scale
+		tray_clear = tray_clear and Rect2(Vector2.ZERO, game.size).has_point(spot)
+	_check(tray_clear, "all pieces start on screen")
+
+	var first: JigsawPiece = game._pieces[0]
+	_drag_piece(game, first, first.home + Vector2(game._cut.cell.x, 0))
+	_check(not first.is_placed, "a piece in the wrong place isn't kept")
+	await get_tree().create_timer(0.3).timeout
+	_check(first.position.is_equal_approx(first.slot), "and goes back to its spot")
+	for piece: JigsawPiece in game._pieces:
+		_drag_piece(game, piece, piece.home + Vector2(20, -20))
+	_check(game._placed == 9, "all pieces snap in")
+	await get_tree().create_timer(2.8).timeout
+	_check(game.get_node("%Replay").visible, "jigsaw replay button appears")
+	game.get_node("%Replay").pressed.emit()
+	_check(game._pieces.is_empty() and options.get_child_count() == 4, "jigsaw starts again")
+	Navigator.current_game = null
+	frame.queue_free()
+
+
+func _drag_piece(game: Control, piece: JigsawPiece, target: Vector2) -> void:
+	var to_screen := func(point: Vector2) -> Vector2:
+		return game.global_position + game._table.position + point * game._table.scale
+	var press := InputEventScreenTouch.new()
+	press.pressed = true
+	press.position = to_screen.call(piece.position)
+	get_viewport().push_input(press, true)
+	var drag := InputEventScreenDrag.new()
+	drag.position = to_screen.call(target)
+	get_viewport().push_input(drag, true)
+	var release := InputEventScreenTouch.new()
+	release.position = drag.position
+	get_viewport().push_input(release, true)
 
 
 func _test_party_rules() -> void:

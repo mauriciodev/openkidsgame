@@ -25,7 +25,9 @@ Each game describes itself in a `GameDefinition` resource, and
 `core/game_registry.gd` lists them. The home screen draws one card per entry.
 
 `Navigator` opens a game inside `core/game_frame.tscn`, which supplies the
-title and exit button. The game fills the space below.
+title and exit button. The game fills the space below. On the web it also keeps
+the address in step, so every game has a link made from its id, such as
+`#jigsaw`. Changing a game's id breaks links people have shared.
 
 1. `hub/` never mentions a specific game.
 2. A game uses `core/`, never `hub/` or another game.

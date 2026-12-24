@@ -4,7 +4,16 @@ class_name GameRegistry
 
 static func all() -> Array[GameDefinition]:
 	return [
+		preload("res://games/party_path/party_path_definition.tres"),
 		preload("res://games/memory/memory_definition.tres"),
 		preload("res://games/balloons/balloons_definition.tres"),
-		preload("res://games/party_path/party_path_definition.tres"),
+		preload("res://games/jigsaw/jigsaw_definition.tres"),
 	]
+
+
+## The game with this id, or null.
+static func find(id: StringName) -> GameDefinition:
+	for game in all():
+		if game.id == id:
+			return game
+	return null

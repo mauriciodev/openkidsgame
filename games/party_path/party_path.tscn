@@ -9,10 +9,7 @@
 [ext_resource type="Texture2D" path="res://games/party_path/art/cake.svg" id="7"]
 [ext_resource type="PackedScene" path="res://core/replay_button.tscn" id="8"]
 
-[sub_resource type="Gradient" id="confetti_colors"]
-interpolation_mode = 1
-offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
-colors = PackedColorArray(1, 0.48, 0.48, 1, 1, 0.79, 0.24, 1, 0.5, 0.85, 0.55, 1, 0.45, 0.75, 0.99, 1, 0.78, 0.61, 0.95, 1)
+[ext_resource type="PackedScene" path="res://core/confetti.tscn" id="9"]
 
 [node name="PartyPath" type="Control"]
 layout_mode = 3
@@ -199,21 +196,5 @@ icon = ExtResource("6")
 icon_alignment = 1
 expand_icon = true
 
-[node name="Confetti" type="CPUParticles2D" parent="."]
+[node name="Confetti" parent="." instance=ExtResource("9")]
 unique_name_in_owner = true
-emitting = false
-amount = 80
-lifetime = 3.0
-one_shot = true
-explosiveness = 0.6
-emission_shape = 3
-emission_rect_extents = Vector2(400, 10)
-spread = 60.0
-gravity = Vector2(0, 260)
-initial_velocity_min = 40.0
-initial_velocity_max = 160.0
-angular_velocity_min = -180.0
-angular_velocity_max = 180.0
-scale_amount_min = 10.0
-scale_amount_max = 18.0
-color_initial_ramp = SubResource("confetti_colors")

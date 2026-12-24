@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="GameDefinition" format=3]
+
+[ext_resource type="Script" path="res://core/game_definition.gd" id="1"]
+[ext_resource type="Texture2D" path="res://games/jigsaw/art/icon.svg" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"jigsaw"
+title_key = "GAME_JIGSAW"
+icon = ExtResource("2")
+color = Color(0.87, 0.79, 0.97, 1)
+category = 0
+min_age = 3
+scene_path = "res://games/jigsaw/jigsaw.tscn"

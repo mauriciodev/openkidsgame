@@ -52,5 +52,5 @@ If titles show up as keys like `APP_TITLE`, or cards are missing, run the import
   no harsh failure.
 - No ads, tracking or external links.
 - Draw art as SVG in the style of `core/art/animals/`: flat colors, thick dark
-  outlines.
+  outlines. Jigsaw pictures are the exception: detailed generated scenes, as JPG.
 - Python is only for tools. Manage it with `uv` (`uv add`, `uv run`), not `pip`.

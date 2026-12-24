@@ -4,7 +4,8 @@ Use `games/memory/` as the example.
 
 1. Create `games/<id>/` with a scene whose root is a `Control`.
 2. Put its images and sounds in the same folder. Shared pieces live in `core/`:
-   the animals (`Animals.ALL`) and the replay button (`replay_button.tscn`).
+   the animals (`Animals.ALL`), the replay button (`replay_button.tscn`) and
+   the confetti (`confetti.tscn`).
    Play sounds with `Sound`, such as `Sound.pop()` or `Sound.win()`. Buttons
    already make a tap sound, and the frame has the mute button.
 3. Add its title to `i18n/strings.csv`.
@@ -23,6 +24,13 @@ gap there for all games instead of adding a special case.
 - [ ] No exit button of its own; the game frame has one
 - [ ] No ads, tracking or external links
 - [ ] Source and license recorded for every image, sound and font
+
+## Adding a jigsaw picture
+
+Put a square 768x768 JPG in `games/jigsaw/pictures/` and add it to `PICTURES`
+in `games/jigsaw/choose_puzzle.gd`. Choose a scene with something different in
+every corner, so the pieces are easy to tell apart. The current four were
+generated with FLUX.2 klein 4B.
 
 ## Preparing generated art
 

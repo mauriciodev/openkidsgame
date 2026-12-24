@@ -79,6 +79,17 @@ class Browser:
         await asyncio.sleep(0.12)
         await self.send("Input.dispatchMouseEvent", type="mouseReleased", **at)
 
+    async def follow_link(self, link):
+        await self.send("Runtime.evaluate", expression=f"location.hash = '{link}'")
+        await asyncio.sleep(1)
+
+    async def expect(self, expression, wanted):
+        """Record an error if a JavaScript expression has another value."""
+        reply = await self.send("Runtime.evaluate", expression=expression, returnByValue=True)
+        value = reply["result"].get("value")
+        if value != wanted:
+            self.errors.append(f"{expression} is {value!r} instead of {wanted!r}")
+
     async def screenshot(self, name):
         result = await self.send("Page.captureScreenshot", format="png")
         path = OUT / f"{name}.png"
@@ -106,45 +117,61 @@ async def play(url):
         await browser.send("Runtime.enable")
         await browser.send("Page.enable")
         await browser.resize(PORTRAIT)
-        await browser.send("Page.navigate", url=url)
+        # Start from a game's own link, as if someone had shared it.
+        await browser.send("Page.navigate", url=url + "#jigsaw")
         await asyncio.sleep(LOAD_SECONDS)
-        await browser.screenshot("1_home_portrait")
+        await browser.screenshot("jigsaw_1_pictures")
+        await browser.click(158, 445)  # the first picture
+        await asyncio.sleep(0.5)
+        await browser.screenshot("jigsaw_2_pieces")
+        await browser.click(158, 670)  # nine pieces
+        await asyncio.sleep(0.5)
+        await browser.screenshot("jigsaw_3_portrait")
         await browser.resize(LANDSCAPE)
-        await browser.screenshot("2_home_landscape")
+        await browser.screenshot("jigsaw_4_landscape")
+
+        await browser.resize(PORTRAIT)
+        await browser.click(63, 63)  # the exit button
+        await asyncio.sleep(1)
+        await browser.expect("location.hash", "")
+        await browser.screenshot("home_1_portrait")
+        await browser.resize(LANDSCAPE)
+        await browser.screenshot("home_2_landscape")
+
         await browser.resize(PORTRAIT)
         await browser.click(140, 230)  # the first game card
-        await asyncio.sleep(2)
-        await browser.screenshot("3_game_portrait")
-        await browser.click(110, 300)  # a memory card
-        await asyncio.sleep(0.6)
-        await browser.screenshot("4_card_flipped")
-        await browser.resize(LANDSCAPE)
-        await browser.screenshot("5_game_landscape")
-        await browser.resize(PORTRAIT)
-        await browser.click(63, 63)  # the exit button
         await asyncio.sleep(1)
-        await browser.click(400, 230)  # the second game card
-        await asyncio.sleep(3)
-        await browser.screenshot("6_balloons_portrait")
-        # Balloons move, so tap across the screen to hit some.
-        for y in (350, 550, 750):
-            for x in (100, 270, 440):
-                await browser.click(x, y)
-        await browser.screenshot("7_balloons_popping")
-        await browser.resize(LANDSCAPE)
-        await browser.screenshot("8_balloons_landscape")
-        await browser.resize(PORTRAIT)
-        await browser.click(63, 63)  # the exit button
-        await asyncio.sleep(1)
-        await browser.click(140, 490)  # the third game card
-        await asyncio.sleep(1)
+        await browser.expect("location.hash", "#party_path")
         for x in (120, 270):  # two players
             await browser.click(x, 445)
         await browser.click(270, 730)  # start
         await asyncio.sleep(1)
         await browser.click(345, 863)  # the die
         await asyncio.sleep(1.5)
-        await browser.screenshot("9_party_path")
+        await browser.screenshot("party_path")
+
+        await browser.send("Runtime.evaluate", expression="history.back()")
+        await asyncio.sleep(1)
+        await browser.expect("location.hash", "")
+        await browser.screenshot("home_3_after_back")
+
+        await browser.follow_link("#memory")
+        await browser.click(110, 300)  # a card
+        await asyncio.sleep(0.6)
+        await browser.screenshot("memory_1_portrait")
+        await browser.resize(LANDSCAPE)
+        await browser.screenshot("memory_2_landscape")
+
+        await browser.resize(PORTRAIT)
+        await browser.follow_link("#balloons")
+        await asyncio.sleep(2)
+        # Balloons move, so tap across the screen to hit some.
+        for y in (350, 550, 750):
+            for x in (100, 270, 440):
+                await browser.click(x, y)
+        await browser.screenshot("balloons_1_portrait")
+        await browser.resize(LANDSCAPE)
+        await browser.screenshot("balloons_2_landscape")
         listener.cancel()
         return browser.errors
 

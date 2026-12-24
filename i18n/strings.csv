@@ -1,6 +1,9 @@
 keys,en,pt_BR
 APP_TITLE,Let's play!,Vamos brincar!
 GAME_BALLOONS,Balloons,Balões
+GAME_JIGSAW,Jigsaw,Quebra-Cabeça
+JIGSAW_PICTURE,Pick a picture!,Escolha uma figura!
+JIGSAW_PIECES,How many pieces?,Quantas peças?
 GAME_MEMORY,Memory,Memória
 GAME_PARTY_PATH,Party Path,Caminho da Festa
 PARTY_CHOOSE,Who's playing? The youngest picks an animal first!,Quem vai jogar? O mais novo escolhe um bicho primeiro!

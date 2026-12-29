@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="146" viewBox="214 108 340 146">
+  <g stroke="#1d1a26" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <!-- open at the bottom, so the bumps join the head without a line -->
+    <path d="M242.5 230A66 66 0 1 1 354.7 197" fill="#66cc6f"/>
+    <path d="M525.5 230A66 66 0 1 0 413.3 197" fill="#66cc6f"/>
+    <circle cx="290" cy="190" r="58" fill="#66cc6f" stroke="none"/>
+    <circle cx="478" cy="190" r="58" fill="#66cc6f" stroke="none"/>
+    <circle cx="290" cy="184" r="42" fill="#fff" stroke-width="8"/>
+    <circle cx="478" cy="184" r="42" fill="#fff" stroke-width="8"/>
+    <circle cx="294" cy="188" r="28" fill="#1d1a26" stroke="none"/>
+    <circle cx="474" cy="188" r="28" fill="#1d1a26" stroke="none"/>
+    <circle cx="303" cy="177" r="10" fill="#fff" stroke="none"/>
+    <circle cx="483" cy="177" r="10" fill="#fff" stroke="none"/>
+  </g>
+</svg>

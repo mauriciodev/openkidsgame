@@ -22,6 +22,8 @@ func _ready() -> void:
 	await _test_piano()
 	_test_find_animal_crowds()
 	await _test_find_animal_playthrough()
+	_test_animal_kit()
+	await _test_build_animal_playthrough()
 	await _test_party_drag()
 	await _test_party_playthrough([3])
 	await _test_party_playthrough([2, 4])
@@ -297,6 +299,117 @@ func _test_find_animal_playthrough() -> void:
 	_check(game._round == 0 and not replay.visible, "find the animal starts again")
 	Navigator.current_game = null
 	frame.queue_free()
+
+
+func _test_animal_kit() -> void:
+	_check(AnimalKit.BASES.size() == Animals.ALL.size(), "every animal has a body")
+	_check(AnimalKit.PARTS.size() == Animals.ALL.size(), "every animal has parts")
+	var view_box := RegEx.create_from_string('viewBox="(\\S+) (\\S+) (\\S+) (\\S+)"')
+	for animal in AnimalKit.PARTS.size():
+		var needed := {}
+		for part: Dictionary in AnimalKit.PARTS[animal]:
+			needed[part.picture] = true
+			var path: String = part.picture.resource_path
+			var box := view_box.search(FileAccess.get_file_as_string(path))
+			var from := Vector2(box.get_string(1).to_float(), box.get_string(2).to_float())
+			var extent := Vector2(box.get_string(3).to_float(), box.get_string(4).to_float())
+			_check(part.picture.get_size() == extent, "%s has the right size" % path)
+			# The same eyes go on several animals, a little higher or lower.
+			if part.picture != AnimalKit.ROUND_EYES:
+				_check(part.center == from + extent / 2.0, "%s is in its place" % path)
+		for game in 10:
+			var looks := needed.duplicate()
+			var decoys := AnimalKit.decoys_for(animal, 4)
+			for part in decoys:
+				looks[part.picture] = true
+			_check(decoys.size() == 4, "animal %d gets 4 wrong parts" % animal)
+			_check(looks.size() == needed.size() + 4, "animal %d: no two look the same" % animal)
+
+
+## Builds every animal with real touch events sent through the window.
+func _test_build_animal_playthrough() -> void:
+	var frame := _open_frame(&"build_animal")
+	var game: Control = frame.get_node("%GameHolder").get_child(0)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var built := {}
+	# A phone both ways and a tablet, turned in the middle of the game.
+	var screens: Array[Vector2] = [Vector2(720, 1280), Vector2(720, 960), Vector2(1280, 720)]
+	frame.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	for turn in game.DECOYS.size():
+		frame.size = screens[turn]
+		await get_tree().create_timer(0.3).timeout
+		built[game._animal] = true
+		var needed: Array = game._parts.filter(
+			func(part: AnimalPart) -> bool: return part.is_needed
+		)
+		var wrong: Array = game._parts.filter(
+			func(part: AnimalPart) -> bool: return not part.is_needed
+		)
+		_check(wrong.size() == game.DECOYS[turn], "round %d has wrong parts" % turn)
+		var stage := Rect2(Vector2.ZERO, game._stage.size).grow(1.0)
+		for part: AnimalPart in game._parts:
+			var card := Rect2(_on_stage(game, part.slot.position), part.slot.size * game._table.scale)
+			_check(stage.encloses(card), "round %d: every card is on screen" % turn)
+			_check(minf(card.size.x, card.size.y) >= 120.0, "round %d: cards are large" % turn)
+
+		var decoy: AnimalPart = wrong[0]
+		_drag_part(game, decoy, decoy.home)
+		_check(decoy.is_worn and game._round == turn, "a wrong part is tried on")
+		await get_tree().create_timer(1.3).timeout
+		_check(not decoy.is_worn, "and given back")
+		_check(decoy.position.is_equal_approx(decoy.slot.get_center()), "to its own card")
+
+		var first: AnimalPart = needed[0]
+		_drag_part(game, first, first.home + Vector2(0, 300))
+		_check(not first.is_worn, "a part far from its place isn't kept")
+		await get_tree().create_timer(0.3).timeout
+		# Two people drag at once.
+		_touch_part(game, first, 0)
+		_touch_part(game, needed[1], 1)
+		_check(game._held.size() == 2, "two fingers hold two parts")
+		_release_part(game, first, first.home, 0)
+		_release_part(game, needed[1], needed[1].home, 1)
+		for part: AnimalPart in needed.slice(2):
+			_check(game._round == turn, "round %d needs every part" % turn)
+			_drag_part(game, part, part.home + Vector2(40, -40))
+		_check(game._round == turn + 1, "round %d ends with the last part" % turn)
+		await get_tree().create_timer(2.3).timeout
+	_check(built.size() == game.DECOYS.size(), "each round builds another animal")
+	var replay: Button = game.get_node("%Replay")
+	_check(replay.visible, "build the animal replay button appears")
+	replay.pressed.emit()
+	_check(game._round == 0 and not replay.visible, "build the animal starts again")
+	Navigator.current_game = null
+	frame.queue_free()
+
+
+func _on_stage(game: Control, point: Vector2) -> Vector2:
+	return game._table.position + point * game._table.scale
+
+
+func _drag_part(game: Control, part: AnimalPart, target: Vector2) -> void:
+	_touch_part(game, part, 0)
+	_release_part(game, part, target, 0)
+
+
+func _touch_part(game: Control, part: AnimalPart, finger: int) -> void:
+	var press := InputEventScreenTouch.new()
+	press.index = finger
+	press.pressed = true
+	press.position = game._stage.global_position + _on_stage(game, part.slot.get_center())
+	get_viewport().push_input(press, true)
+
+
+func _release_part(game: Control, _part: AnimalPart, target: Vector2, finger: int) -> void:
+	var drag := InputEventScreenDrag.new()
+	drag.index = finger
+	drag.position = game._stage.global_position + _on_stage(game, target)
+	get_viewport().push_input(drag, true)
+	var release := InputEventScreenTouch.new()
+	release.index = finger
+	release.position = drag.position
+	get_viewport().push_input(release, true)
 
 
 func _touch_meadow(game: Control, point: Vector2) -> void:

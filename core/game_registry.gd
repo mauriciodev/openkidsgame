@@ -10,6 +10,7 @@ static func all() -> Array[GameDefinition]:
 		preload("res://games/jigsaw/jigsaw_definition.tres"),
 		preload("res://games/piano/piano_definition.tres"),
 		preload("res://games/find_animal/find_animal_definition.tres"),
+		preload("res://games/build_animal/build_animal_definition.tres"),
 	]
 
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btakic6relq2p"
-path="res://.godot/imported/frog_eyes.svg-f52c8ea146d3add7c23bab01a9e3e41b.ctex"
+uid="uid://c03wknph2m75l"
+path="res://.godot/imported/dog_ear.svg-9be5b39cf67f1b6d3c5df703caebea0a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/build_animal/art/frog_eyes.svg"
-dest_files=["res://.godot/imported/frog_eyes.svg-f52c8ea146d3add7c23bab01a9e3e41b.ctex"]
+source_file="res://games/build_animal/art/dog_ear.svg"
+dest_files=["res://.godot/imported/dog_ear.svg-9be5b39cf67f1b6d3c5df703caebea0a.ctex"]
 
 [params]
 

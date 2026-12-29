@@ -2,9 +2,6 @@
   <g stroke="#1d1a26" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
     <path d="M300 390C250 450 232 530 246 610C250 650 290 662 384 662C478 662 518 650 522 610C536 530 518 450 468 390Z" fill="#ffa9c9"/>
     <ellipse cx="384" cy="540" rx="56" ry="92" fill="#ffe6ef" stroke="none"/>
-    <ellipse cx="322" cy="640" rx="56" ry="34" fill="#ffa9c9"/>
-    <ellipse cx="446" cy="640" rx="56" ry="34" fill="#ffa9c9"/>
-    <path d="M306 646V664M338 646V664M430 646V664M462 646V664" fill="none" stroke-width="8"/>
     <path d="M384 168C284 168 224 226 224 300C224 376 292 420 384 420C476 420 544 376 544 300C544 226 484 168 384 168Z" fill="#ffa9c9"/>
     <circle cx="272" cy="340" r="20" fill="#f56f9f" stroke="none"/>
     <circle cx="496" cy="340" r="20" fill="#f56f9f" stroke="none"/>

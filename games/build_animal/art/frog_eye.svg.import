@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6b0r8ubodns0"
-path="res://.godot/imported/penguin_eyes.svg-70579e4b5c1b8142c5541c2096bf200d.ctex"
+uid="uid://ce4tautihmxnb"
+path="res://.godot/imported/frog_eye.svg-a5e600a48ebcb6d2f90bdd51d2720edf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/build_animal/art/penguin_eyes.svg"
-dest_files=["res://.godot/imported/penguin_eyes.svg-70579e4b5c1b8142c5541c2096bf200d.ctex"]
+source_file="res://games/build_animal/art/frog_eye.svg"
+dest_files=["res://.godot/imported/frog_eye.svg-a5e600a48ebcb6d2f90bdd51d2720edf.ctex"]
 
 [params]
 

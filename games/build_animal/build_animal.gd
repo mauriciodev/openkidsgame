@@ -1,18 +1,15 @@
 extends Control
 ## Build the animal: the card shows who to build. Drag its parts onto the body.
-## Some parts belong to other animals. The animal tries those on, shakes its
-## head and gives them back.
 ##
 ## Everything on the table is measured like the drawings in AnimalKit. The table
 ## node is scaled to the screen.
 
-## How many wrong parts there are in each round.
-const DECOYS: Array[int] = [2, 3, 4]
+## How many animals there are to build, one for each star.
+const ROUNDS := 3
 const GAP := 16.0
 const CARD_GAP := 12.0
 ## How close to its place a part must be dropped, in drawing units.
 const REACH := 150.0
-const TRY_SECONDS := 0.9
 ## Stands for the mouse among the finger numbers.
 const MOUSE := -1
 
@@ -22,10 +19,11 @@ var _building := false
 ## The animals to build in this game.
 var _queue: Array = []
 var _parts: Array[AnimalPart] = []
+## The places that still need a part.
+var _free: Array[AnimalKit.PartSpot] = []
 ## The part each finger holds, and where on the part it holds it.
 var _held: Dictionary[int, AnimalPart] = {}
 var _grips: Dictionary[int, Vector2] = {}
-var _motion: Tween
 ## Where the animal stands and where the loose parts wait, on the stage.
 var _board := Rect2()
 var _tray := Rect2()
@@ -72,10 +70,9 @@ func _begin_round() -> void:
 	_parts.clear()
 	_held.clear()
 	_grips.clear()
-	for part: Dictionary in AnimalKit.PARTS[_animal]:
-		_parts.append(AnimalPart.new(part, true))
-	for part in AnimalKit.decoys_for(_animal, DECOYS[_round]):
-		_parts.append(AnimalPart.new(part, false))
+	_free = AnimalKit.spots_of(_animal)
+	for spot in _free:
+		_parts.append(AnimalPart.new(spot))
 	# The order decides the cards.
 	_parts.shuffle()
 	for part in _parts:
@@ -206,70 +203,45 @@ func _drop(finger: int) -> void:
 	var part := _held[finger]
 	_held.erase(finger)
 	_grips.erase(finger)
-	if part.position.distance_to(part.home) > REACH:
+	var spot := _closest_spot(part)
+	if spot == null:
 		part.return_to_slot()
 		return
-	part.reparent(_figure)
-	part.wear()
-	if part.is_needed:
-		_keep()
-	else:
-		_try_on(part)
-
-
-func _keep() -> void:
 	Sound.knock()
-	var worn := _parts.filter(
-		func(part: AnimalPart) -> bool: return part.is_needed and part.is_worn
-	).size()
-	Sound.scale_note(worn - 1)
-	if worn == AnimalKit.PARTS[_animal].size():
+	Sound.scale_note(_parts.size() - _free.size())
+	_free.erase(spot)
+	part.reparent(_figure)
+	part.wear_at(spot)
+	if _free.is_empty():
 		_finish()
 
 
-## Not its own: the animal looks funny for a moment, then gives it back.
-func _try_on(part: AnimalPart) -> void:
-	Sound.try_again()
-	_restart_motion()
-	_motion.tween_interval(AnimalPart.GLIDE_SECONDS)
-	for distance: float in [18, -18, 14, -14, 0]:
-		_motion.tween_property(_figure, "position:x", distance, 0.09)
-	# The part keeps its own time, since another one may restart the motion.
-	var tween := part.create_tween()
-	tween.tween_interval(TRY_SECONDS)
-	tween.tween_callback(_give_back.bind(part))
-
-
-func _give_back(part: AnimalPart) -> void:
-	part.reparent(_table)
-	part.return_to_slot()
+## The closest free place for a part, or null if none is near. Parts that look
+## the same can go in each other's place.
+func _closest_spot(part: AnimalPart) -> AnimalKit.PartSpot:
+	var closest: AnimalKit.PartSpot = null
+	var best := REACH
+	for spot in _free:
+		var distance := part.position.distance_to(spot.center)
+		if spot.picture == part.texture and distance <= best:
+			best = distance
+			closest = spot
+	return closest
 
 
 func _finish() -> void:
 	_building = false
 	_round += 1
 	_show_stars()
-	_held.clear()
-	_grips.clear()
-	for part in _parts:
-		if not part.is_needed:
-			part.hide()
 	_stage.queue_redraw()
 	Sound.sparkle()
-	_restart_motion()
-	_motion.tween_interval(AnimalPart.GLIDE_SECONDS)
+	var tween := create_tween().set_trans(Tween.TRANS_QUAD)
+	tween.tween_interval(AnimalPart.GLIDE_SECONDS)
 	for height: float in [70, 35]:
-		_motion.tween_property(_figure, "position:y", -height, 0.16).set_ease(Tween.EASE_OUT)
-		_motion.tween_property(_figure, "position:y", 0.0, 0.16).set_ease(Tween.EASE_IN)
-	_motion.tween_interval(1.2)
-	_motion.tween_callback(_begin_round if _round < DECOYS.size() else _celebrate)
-
-
-func _restart_motion() -> void:
-	if _motion:
-		_motion.kill()
-	_figure.position = Vector2.ZERO
-	_motion = create_tween().set_trans(Tween.TRANS_QUAD)
+		tween.tween_property(_figure, "position:y", -height, 0.16).set_ease(Tween.EASE_OUT)
+		tween.tween_property(_figure, "position:y", 0.0, 0.16).set_ease(Tween.EASE_IN)
+	tween.tween_interval(1.2)
+	tween.tween_callback(_begin_round if _round < ROUNDS else _celebrate)
 
 
 ## The button goes in the empty tray, so the animal stays visible.

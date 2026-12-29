@@ -6,24 +6,16 @@ const GLIDE_SECONDS := 0.2
 ## Above everything else while it isn't on the animal.
 const LOOSE_LAYER := 10
 
-## Where it belongs on an animal.
-var home: Vector2
-## Whether the animal being built needs it.
-var is_needed: bool
-## On the animal, to stay or just to try.
 var is_worn := false
 ## The card it waits on.
 var slot: Rect2
 
-var _layer: int
 var _glide: Tween
 
 
-func _init(part: Dictionary, needed: bool) -> void:
-	texture = part.picture
-	home = part.center
-	is_needed = needed
-	_layer = part.get("layer", AnimalKit.LAYERS[part.kind])
+func _init(spot: AnimalKit.PartSpot) -> void:
+	texture = spot.picture
+	flip_h = spot.flipped
 	z_index = LOOSE_LAYER
 
 
@@ -34,8 +26,6 @@ func slot_scale() -> float:
 
 
 func return_to_slot() -> void:
-	is_worn = false
-	z_index = LOOSE_LAYER
 	_glide_to(slot.get_center(), slot_scale())
 
 
@@ -46,10 +36,12 @@ func lift_to(point: Vector2) -> void:
 	position = point
 
 
-func wear() -> void:
+## A left ear also fits on the right: it turns around.
+func wear_at(spot: AnimalKit.PartSpot) -> void:
 	is_worn = true
-	z_index = _layer
-	_glide_to(home, 1.0)
+	flip_h = spot.flipped
+	z_index = spot.layer
+	_glide_to(spot.center, 1.0)
 
 
 func _glide_to(point: Vector2, new_scale: float) -> void:

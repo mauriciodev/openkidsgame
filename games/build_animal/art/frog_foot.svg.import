@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cij4picxg2aon"
-path="res://.godot/imported/frog_feet.svg-88051b503fe9ee60d86c157ea41188bc.ctex"
+uid="uid://btybjcmvdcs6f"
+path="res://.godot/imported/frog_foot.svg-c4dca54df597e8df5460a3cb063cf6cd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/build_animal/art/frog_feet.svg"
-dest_files=["res://.godot/imported/frog_feet.svg-88051b503fe9ee60d86c157ea41188bc.ctex"]
+source_file="res://games/build_animal/art/frog_foot.svg"
+dest_files=["res://.godot/imported/frog_foot.svg-c4dca54df597e8df5460a3cb063cf6cd.ctex"]
 
 [params]
 

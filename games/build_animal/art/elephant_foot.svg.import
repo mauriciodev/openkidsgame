@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dsmrc7d432c1s"
-path="res://.godot/imported/rabbit_ears.svg-7213f3c0146afdebe677e1af04e9c017.ctex"
+uid="uid://cyeg4xcltl4x1"
+path="res://.godot/imported/elephant_foot.svg-e108948bd02f0f0e78dd7f38717a1fc1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/build_animal/art/rabbit_ears.svg"
-dest_files=["res://.godot/imported/rabbit_ears.svg-7213f3c0146afdebe677e1af04e9c017.ctex"]
+source_file="res://games/build_animal/art/elephant_foot.svg"
+dest_files=["res://.godot/imported/elephant_foot.svg-e108948bd02f0f0e78dd7f38717a1fc1.ctex"]
 
 [params]
 

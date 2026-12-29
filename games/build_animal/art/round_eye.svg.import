@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://kdlcka5sjt63"
-path="res://.godot/imported/penguin_wings.svg-62a4887384ba0f0aa0af1be316f1c392.ctex"
+uid="uid://cu46mtutbyhr2"
+path="res://.godot/imported/round_eye.svg-a87aeaed0db831d068edff8766c42fc8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/build_animal/art/penguin_wings.svg"
-dest_files=["res://.godot/imported/penguin_wings.svg-62a4887384ba0f0aa0af1be316f1c392.ctex"]
+source_file="res://games/build_animal/art/round_eye.svg"
+dest_files=["res://.godot/imported/round_eye.svg-a87aeaed0db831d068edff8766c42fc8.ctex"]
 
 [params]
 

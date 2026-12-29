@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://puvcfpp0kahj"
-path="res://.godot/imported/round_eyes.svg-d22ecb39152e7e2c9453cef419e96029.ctex"
+uid="uid://cffkg78bvhkj0"
+path="res://.godot/imported/dog_paw.svg-b7db5a117395b2babacae464ee37d848.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://games/build_animal/art/round_eyes.svg"
-dest_files=["res://.godot/imported/round_eyes.svg-d22ecb39152e7e2c9453cef419e96029.ctex"]
+source_file="res://games/build_animal/art/dog_paw.svg"
+dest_files=["res://.godot/imported/dog_paw.svg-b7db5a117395b2babacae464ee37d848.ctex"]
 
 [params]
 
